@@ -8,7 +8,7 @@ body, html, #__nuxt {
 
 * {
   position: relative;
-  box-sizing: content-box;
+  box-sizing: border-box;
   font-family: 'Encode Sans Expanded', sans-serif;
 }
 

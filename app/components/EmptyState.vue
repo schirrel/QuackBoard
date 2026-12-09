@@ -1,15 +1,14 @@
 <template>
     <section class="empty-state bg-white">
-        <h2 class="empty-state_title font-bold text-purple-900 ">{{props.title}}</h2>
+        <TextHeading class="empty-state_title" level="2">{{props.title}}</TextHeading>
         <span class="text-gray-900">{{props.description}}</span>
-        <UButton v-if="props.action" @click="emits('click')" class="empty-state_action rounded-full text-highlighted w-auto bg-purple-900">
+        <UButton v-if="props.action" class="empty-state_action rounded-full text-white w-auto bg-purple-900" size="md" @click="emits('click')">
             <UIcon name="i-lucide-circle-plus" class="size-5" /> {{props.action}}
         </UButton>
     </section>
 </template>
 
 <script setup lang="ts">
-import { defineProps , defineEmits} from 'vue';
 const props = defineProps<{
     title: string,
     description: string,

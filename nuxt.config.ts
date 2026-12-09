@@ -1,7 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   ssr: false, // for dev mode only
-  css: ['~/assets/css/reset.css', '~/assets/css/main.css'],
+  css: ["~/assets/css/reset.css", "~/assets/css/main.css"],
   modules: [
     "@nuxt/a11y",
     "@nuxt/eslint",
@@ -11,7 +11,7 @@ export default defineNuxtConfig({
     "@nuxt/ui",
     "@pinia/nuxt",
     "@nuxt/fonts",
-    "@nuxt/icon"
+    "@nuxt/icon",
   ],
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
@@ -31,18 +31,21 @@ export default defineNuxtConfig({
     ],
   },
   app: {
-    head: { 
-        title: 'Gerenciador de Projetos',
-        htmlAttrs: {
-          lang: 'pt-BR',
-        },
-    }
+    head: {
+      title: "Gerenciador de Projetos",
+      htmlAttrs: {
+        lang: "pt-BR",
+      },
+    },
   },
   vite: {
-  server: {
-    watch: {
-      usePolling: true
-    }
-  }
-}
+    server: {
+      watch: {
+        usePolling: true,
+      },
+    },
+  },
+  ui: {
+    colorMode: false,
+  },
 });
