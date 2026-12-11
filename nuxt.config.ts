@@ -12,6 +12,7 @@ export default defineNuxtConfig({
     "@pinia/nuxt",
     "@nuxt/fonts",
     "@nuxt/icon",
+    '@vueuse/nuxt'
   ],
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
@@ -20,15 +21,10 @@ export default defineNuxtConfig({
       { name: "Encode Sans Expanded", provider: "google", global: true },
     ],
   },
-  icon: {
-    customCollections: [
-      {
-        prefix: "icon                     ",
-        dir: "./assets/icons",
-        // if you want to include all the icons in nested directories:
-        // recursive: true,
-      },
-    ],
+   icon: {
+    clientBundle: {
+      scan: true
+    }
   },
   app: {
     head: {

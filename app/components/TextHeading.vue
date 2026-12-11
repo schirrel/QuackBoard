@@ -6,7 +6,7 @@
 
 <script setup lang="ts">
 
-defineProps<{level: number}>()
+defineProps<{level: number | string}>()
 
 </script>
 
@@ -14,5 +14,9 @@ defineProps<{level: number}>()
 .heading-2 {
     font-size: 24px;
     font-weight: 600;
+}
+.heading-3 {
+    font-size: 20px;
+    font-weight: 700;
 }
 </style>
