@@ -1,0 +1,10 @@
+.git
+**/node_modules
+webapp/.nuxt
+webapp/.output
+webapp/.env
+webapp/.env.*
+webapp/dist
+**/*.log
+docs
+infra

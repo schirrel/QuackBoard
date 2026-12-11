@@ -1,0 +1,6 @@
+MONGO_INITDB_DATABASE=demodb
+MONGO_INITDB_ROOT_USERNAME=root
+MONGO_INITDB_ROOT_PASSWORD=rootpassword
+
+
+# mongosh -u root -p rootpassword

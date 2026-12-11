@@ -14,6 +14,13 @@ Aplicação de gerenciamento de projetos.
 - Nuxt - Roteamento de Páginas, modules embutidos e FullStack all in one
 - Nuxt UI - Utilização de biblioteca oficial de ui que se basea em tailwind para dar agilidade no projeto, juntamente com o uso de CSS exclusivo.
 
+--------
+
+
+
+
+
+--------
 
 
 # Nuxt Minimal Starter

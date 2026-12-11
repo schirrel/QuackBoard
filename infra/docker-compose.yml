@@ -1,0 +1,52 @@
+# version: '3.8'
+
+services:
+  database:
+    image: mongo:latest
+    container_name: quackboard-database
+    env_file:
+      - .dockerenv
+    ports:
+      - "27017:27017"
+    expose:
+      - "27017"
+    volumes:
+      - quackboard_mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --username \"$$MONGO_INITDB_ROOT_USERNAME\" --password \"$$MONGO_INITDB_ROOT_PASSWORD\" --authenticationDatabase admin --eval \"db.runCommand({ ping: 1 }).ok\" | grep 1 > /dev/null"]
+      interval: 2m
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - quackboard-network
+    restart: unless-stopped
+    command:
+      - '--bind_ip_all'
+   # ── Redis ─────────────────────────────────────────────────────────────────
+  nuxt-app:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    container_name: quackboard-app
+    ports:
+      - "8000:8000"
+    environment:
+      NODE_ENV: production
+      PORT: 8000
+      NUXT_MONGOOSE_URI: mongodb://root:rootpassword@database:27017/?authSource=admin&authMechanism=SCRAM-SHA-1
+    
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy    
+    networks:
+      - quackboard-network
+
+networks:
+  quackboard-network:
+    driver: bridge
+
+volumes:
+  quackboard_mongodb_data:
+    name: quackboard_mongodb_data
