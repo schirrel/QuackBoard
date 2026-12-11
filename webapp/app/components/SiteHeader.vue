@@ -19,7 +19,7 @@ header {
     box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
     width: 100vw;
     display: grid;
-    grid-template-columns: calc(100% - 100px) 100px;
+    grid-template-columns: calc(100% - 100px) 40px;
     align-items: center;
     padding: 0 40px;
 }

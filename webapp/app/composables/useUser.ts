@@ -1,7 +1,8 @@
-import { useStorage } from "@vueuse/core";
-import { ref, watch, readonly } from "vue";
+import { ref, watch, readonly, type Ref } from "vue";
 // QuackBoardUser
 const STORAGE_KEY = "qbu";
+// useCookie exige contexto de setup do Nuxt; é atribuído dentro de useUser()
+let quackBoardUserCookie: Ref<string | null> | null = null;
 
 function readFromStorage() {
   if (typeof window === "undefined" || !window.localStorage) {
@@ -21,8 +22,10 @@ function writeToStorage(value: string | null) {
   try {
     if (value === null || value === undefined || value === "") {
       window.localStorage.removeItem(STORAGE_KEY);
+      if (quackBoardUserCookie) quackBoardUserCookie.value = null;
     } else {
       window.localStorage.setItem(STORAGE_KEY, String(value));
+      if (quackBoardUserCookie) quackBoardUserCookie.value = value;
     }
   } catch {
     // Ignora erros de quota ou modo privado restrito
@@ -51,6 +54,7 @@ function initialize() {
 }
 
 export function useUser() {
+  quackBoardUserCookie = useCookie<string | null>(STORAGE_KEY);
   function clearUserId() {
     userId.value = null;
   }

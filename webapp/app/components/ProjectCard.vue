@@ -4,7 +4,7 @@
             <div class="project-card__header relative">
                 <div class="flex justify-end gap-2 absolute! right-0 bottom-0 z-10  p-4">
                     <RoundedButton size="xs" variant="ghost" color="white" left-icon="i-lucide-star" />
-                    <RoundedButton size="xs" variant="solid" color="white" left-icon="i-lucide-ellipsis" @click="alert('oi')" />
+                    <RoundedButton size="xs" variant="solid" color="white" left-icon="i-lucide-ellipsis" @click.stop.prevent="alert('oi')" />
                 </div>
                 <img 
                 :src="image" :alt="`Imagem do projeto ${project.name}`" aria-hidden

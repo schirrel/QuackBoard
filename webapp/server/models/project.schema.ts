@@ -10,8 +10,8 @@ import { defineMongooseModel } from '#nuxt/mongoose'
     endDate: { type: Date, required: false },
   },
   options: {
-    collection: 'projects_collection', // Ensure it uses the correct collection name
-  },
+    collection: 'projects_collection',
+    timestamps: true },
 })
 
 export { ProjectSchema }

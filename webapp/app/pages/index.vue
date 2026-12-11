@@ -7,7 +7,7 @@
             }})</span></TextHeading>
         <div class="flex gap-6 items-center">
           <USwitch v-model="onlyFav" label="Apenas Favoritos" color="warning" />
-          <USelect v-model="sortBy" :items="sortOptions" class="rounded-lg" />
+          <USelect v-model="sortBy" :items="sortOptions" label-key="name" class="rounded-lg" />
           <RoundedButton label="Novo projeto" left-icon="i-lucide-circle-plus" link="/project" />
 
         </div>
@@ -24,12 +24,21 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 
-const sortOptions = ref(['Ordem Alfabetica', 'Iniciados mais recentes', 'Prazo mais próximo'])
-const sortBy = ref('Ordem Alfabetica')
+const sortOptions = ref([
+  { name: 'Ordem Alfabetica', value: 'name' },
+  { name: 'Iniciados mais recentes', value: '-startDate' },
+  { name: 'Prazo mais próximo', value: 'endDate' },
+])
+const sortBy = ref(sortOptions.value[0])
 const onlyFav = ref(false)
 
-const { data: projects, pending, error, refresh } = await useFetch<Project[]>('/api/projects')
+const { data: projects, refresh } = await useFetch<Project[]>('/api/projects', {
+   query: { sortBy, onlyFav},
+})
 
+watch(sortBy, () => {
+  refresh()
+})
 
 async function createNewProjectClick() {
   await navigateTo('/projects')
