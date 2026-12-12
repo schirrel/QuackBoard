@@ -1,4 +1,5 @@
 import { defineMongooseModel } from '#nuxt/mongoose'
+import { COLLECTION_NAMES } from './collections'
 
  const ProjectSchema = defineMongooseModel({
   name: 'Project',
@@ -10,7 +11,7 @@ import { defineMongooseModel } from '#nuxt/mongoose'
     endDate: { type: Date, required: false },
   },
   options: {
-    collection: 'projects_collection',
+    collection: COLLECTION_NAMES.projects,
     timestamps: true },
 })
 

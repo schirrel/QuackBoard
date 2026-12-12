@@ -69,7 +69,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
             ...event.data,
             user: userId.value
         }
-       const response =  await $fetch('/api/projects', {
+       const response =  await $fetch('/api/project', {
             method: 'POST',
             body: finalBody,
         });

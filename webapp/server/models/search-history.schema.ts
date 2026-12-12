@@ -1,4 +1,5 @@
 import { defineMongooseModel } from '#nuxt/mongoose'
+import { COLLECTION_NAMES } from './collections'
 
  const SearchHistorySchema = defineMongooseModel({
   name: 'RecentSearch',
@@ -7,7 +8,7 @@ import { defineMongooseModel } from '#nuxt/mongoose'
     query: { type: String, required: true },
   },
   options: {
-    collection: 'recent_search_collection',
+    collection: COLLECTION_NAMES.searchHistory,
     timestamps: true
   },
 })

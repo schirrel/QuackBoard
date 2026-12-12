@@ -48,7 +48,7 @@ const projectId = computed(() =>  `project-${route.params.id}`)
 // When the route changes and userId updates, the data will be automatically refetched
 const { data: project } = await useAsyncData(
   projectId,
-  () => $fetch(`/api/projects/${route.params.id}`),
+  () => $fetch(`/api/project/${route.params.id}`),
 )
 
 type Schema = z.output<typeof schema>

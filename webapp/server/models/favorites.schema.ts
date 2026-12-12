@@ -1,4 +1,5 @@
 import { defineMongooseModel } from '#nuxt/mongoose'
+import { COLLECTION_NAMES } from './collections'
 import { Schema } from 'mongoose'
 
 export const FavoriteSchema = defineMongooseModel({
@@ -8,7 +9,7 @@ export const FavoriteSchema = defineMongooseModel({
     projectId: { type: Schema.Types.ObjectId, ref: 'Project', required: true, index: true },
   },
   options: {
-    collection: 'favorites_collection',
+    collection: COLLECTION_NAMES.favorite,
     timestamps: true
   },
 })
