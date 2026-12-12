@@ -23,7 +23,7 @@ export const FavoriteRepository = {
           client: "$projectData.client",
           startDate: "$projectData.startDate",
           endDate: "$projectData.endDate",
-          isFavorite: true,
+          favorited: { $literal: true },
           favoritedAt: "$createdAt",
         },
       },

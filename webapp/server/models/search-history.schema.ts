@@ -2,7 +2,7 @@ import { defineMongooseModel } from '#nuxt/mongoose'
 import { COLLECTION_NAMES } from './collections'
 
  const SearchHistorySchema = defineMongooseModel({
-  name: 'RecentSearch',
+  name: 'SearchHistory',
   schema: {
     userId: { type: String, required: true },
     query: { type: String, required: true },

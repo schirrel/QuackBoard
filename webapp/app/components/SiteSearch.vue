@@ -1,22 +1,22 @@
 <template>
     <section ref="searchbar" class="site-search z-10"
-        :class="{ 'w-full shadow bg-white fixed! top-0 left-0 m-0 px-4 py-1 border border-purple-900 rounded-lg min-h-10 gap-4': searchboxOpen, 'w-auto': !searchboxOpen }">
+        :class="{'w-full shadow bg-white fixed! top-0 left-0 m-0 px-4 py-1 border border-purple-900 rounded-lg min-h-10 gap-4': searchboxOpen, 'w-auto': !searchboxOpen, 'rounded-none h-[80px] justify-center text-lg': isSearchPage }">
         <form class="flex q-auto" @submit.prevent="onSubmit">
             <UButton :color="searchboxOpen ? 'primary' : 'white'" icon="i-lucide-search" class="p-1" variant="link"
                 size="sm" @click="buttonClicked" />
-            <UInput v-if="searchboxOpen" v-model="searchText" size="lg" variant="none"
+            <UInput v-if="searchboxOpen" v-model="localSearch" size="lg" variant="none"
                 placeholder="Digite o nome do projeto..." class="w-full" />
         </form>
-        <div v-if="searchboxOpen" class="w-full text-purple-900">
+        <div v-if="searchboxOpen && !isSearchPage" class="w-full text-purple-900">
             <ol>
                 <li v-for="search in recentSearch" :key="search._id"
-                    class="search-result__item capitalize text-muted h-10 items-center w-full align-center  content-center"
+                    class="search-result__item text-muted h-10 items-center w-full align-center  content-center"
                     @click="redoSearch(search.query)">
-                    <UButton color="muted" size="lg" variant="ghost" icon="i-material-symbols-light-history"
-                        class="px-1  pointer" @click="() => redoSearch(search.query)"></UButton>
+                    <UButton size="lg" variant="ghost" icon="i-material-symbols-light-history"
+                        class="px-1  cursor-pointer" @click="() => redoSearch(search.query)"></UButton>
                     <span>{{ search.query }} </span>
-                    <UButton color="muted" size="lg" variant="ghost" icon="i-material-symbols-light-close-rounded"
-                        class="px-1 pointer" @click.stop.prevent="() => deleteHistory(search._id)"></UButton>
+                    <UButton size="lg" variant="ghost" icon="i-material-symbols-light-close-rounded"
+                        class="px-1 cursor-pointer" @click.stop.prevent="() => deleteHistory(search._id)"></UButton>
                 </li>
             </ol>
         </div>
@@ -27,18 +27,31 @@
 
 import { onClickOutside } from '@vueuse/core';
 import { useTemplateRef } from 'vue';
-const toast = useToast()
 
+const route = useRoute()
+const store = useProjectStore();
+const { query } = storeToRefs(store)
+
+
+const toast = useToast()
 const target = useTemplateRef('searchbar');
+const localSearch = ref("")
+
 const searchboxOpen = ref(false);
-const searchText = ref("");
-const recentSearch = ref([]);
+const recentSearch = ref<SearchHistory[]>([]);
+
+
+const searchTerm =  computed(() => query.value.search);
+const isSearchPage =  computed(() => {
+    console.log(route)
+    return route.path === '/busca';
+});
 
 async function buttonClicked() {
     if (!searchboxOpen.value) {
         searchboxOpen.value = true;
         try {
-            const recents = await $fetch('/api/search/history')
+            const recents = await $fetch<SearchHistory[]>('/api/search/history')
             recentSearch.value = recents
         } catch (err) {
             console.log(err);
@@ -49,10 +62,6 @@ async function buttonClicked() {
         }
         return;
     }
-}
-
-function redoSearch(query: string) {
-    console.log(query)
 }
 
 async function deleteHistory(id: string) {
@@ -74,23 +83,41 @@ async function deleteHistory(id: string) {
     }
 }
 
+function redoSearch(query: string) {
+    console.log(query)
+}
+
 function closeSearchbar() {
+    if (isSearchPage.value) {
+        return;
+    }
     searchboxOpen.value = false;
-    searchText.value = "";
+    localSearch.value = "";
 }
 
 function onSubmit() {
-    console.log("search");
-    console.log(searchText);
-
-    $fetch('/api/search', {
-        query: { text: searchText.value }
-    })
+    fireAndForget($fetch('/api/search', {
+        query: { text: localSearch.value }
+    }));
+    query.value.search  = localSearch.value;
+    navigateTo(`/busca?termo=${localSearch.value}`);
 }
 
+watch(searchTerm, () => {
+    if (searchTerm.value) {
+        searchboxOpen.value = true;
+        localSearch.value =  searchTerm.value
+    }
+});
+watch(isSearchPage, () => {
+    if (!isSearchPage.value) {
+        searchboxOpen.value = false;
+        localSearch.value = '';
+    }
+});
 
 
-onClickOutside(target, closeSearchbar)
+onClickOutside(target, closeSearchbar);
 </script>
 
 <style>

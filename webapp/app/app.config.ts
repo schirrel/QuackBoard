@@ -4,7 +4,8 @@ export default defineAppConfig({
       primary: 'purple',
       secondary: 'orange',
       dark: 'black',
-      purple: 'purple'
+      purple: 'purple',
+      white: 'white'
     },
     formField: {
       slots: {

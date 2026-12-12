@@ -5,7 +5,7 @@
         :leading-icon="leftIcon" :trailing-icon="rightIcon" :variant="variant"
         :size="size"
         :type="type"
-        class="rounded-full pointer flex algin-center justify-center items-center" 
+        class="rounded-full cursor-pointer flex algin-center justify-center items-center" 
         :class="customClass"
         :to="link"
         :color="color" @click="emits('click')">

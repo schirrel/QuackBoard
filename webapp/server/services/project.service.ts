@@ -8,6 +8,8 @@ export const ProjectService = {
     },
     async list(params: ProjectListParams) {
         return ProjectRepository.list(params);
+    },
+    async remove(id: string) {
+        return ProjectRepository.remove(id);
     }
-
 }

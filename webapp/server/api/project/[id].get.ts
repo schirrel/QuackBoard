@@ -4,7 +4,6 @@ export default defineEventHandler(async (event) => {
   console.log('get id')
   const id = getRouterParam(event, "id");
 
-  console.log('id', id)
   if (!id) {
        throw createError({ statusCode: 404 })
   }
