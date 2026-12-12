@@ -1,4 +1,14 @@
+import { ProjectService } from '../../services/project.service';
 
 export default defineEventHandler(async (event) => {
- // Recebe a imagem
+    const id = getRouterParam(event, "id");
+
+    if (!id) {
+        throw createError({ statusCode: 404 })
+    }
+    const formData = await readMultipartFormData(event)
+    if (!formData) {
+        throw createError({ statusCode: 400, statusMessage: 'Nenhum arquivo enviado' })
+    }
+    return await ProjectService.uploadImage({ id, userId: event.context.user }, formData);
 });

@@ -9,6 +9,7 @@ import { COLLECTION_NAMES } from './collections'
     client: { type: String, required: true },
     startDate: { type: Date, required: true },
     endDate: { type: Date, required: false },
+    image: { type: String, required: false },
   },
   options: {
     collection: COLLECTION_NAMES.projects,

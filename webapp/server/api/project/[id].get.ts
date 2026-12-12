@@ -1,7 +1,6 @@
 import { ProjectService } from '../../services/project.service';
 
 export default defineEventHandler(async (event) => {
-  console.log('get id')
   const id = getRouterParam(event, "id");
 
   if (!id) {
@@ -9,7 +8,6 @@ export default defineEventHandler(async (event) => {
   }
 
   const project = await ProjectService.findById(id);
-  console.log('project', project)
   if (!project) {
     throw createError({
       status: 404,

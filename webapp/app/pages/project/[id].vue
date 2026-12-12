@@ -63,17 +63,34 @@ const state = reactive<Partial<Schema>>({
 const file = ref(null);
 const loading = ref(false);
 
+
+async function uploadFiles() {
+    if(!file.value) {
+        return;
+    }
+    console.dir("file.value", file.value);
+  const fd = new FormData();
+    fd.append('files', file.value);
+  try {
+    await $fetch(`/api/project/${project.value._id}`, { method: 'POST', body: fd });
+  } catch (error) {
+    console.log('Error uploading files:', error);
+  }
+}
+
 async function onSubmit(event: FormSubmitEvent<Schema>) {
     if (loading.value) {
         return;
     }
     loading.value = true;
     try {
-       const response =  await $fetch('/api/projects', {
-            method: 'POST',
-            body: event.data,
-        });
-        navigateTo(`/project/${response._id}`)
+    //    const response =  await $fetch('/api/projects', {
+    //         method: 'POST',
+    //         body: event.data,
+    //     });
+    //     navigateTo(`/project/${response._id}`)
+    
+        uploadFiles();
     } catch (err) {
         // todo
         console.log(err);

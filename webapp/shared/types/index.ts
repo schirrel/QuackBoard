@@ -27,11 +27,18 @@ export interface SearchHistory {
   userId: string;
   query: string;
 }
+export interface MultiPartData {
+    data: Buffer;
+    name?: string;
+    filename?: string;
+    type?: string;
+}
 
 
 export type ProjectDTO = Partial<Project> & {
   _id: string
 };
+
 
 export type SortingFunction<T> = (a: T, b: T) => number;
 

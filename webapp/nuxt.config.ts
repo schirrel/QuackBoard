@@ -48,4 +48,14 @@ export default defineNuxtConfig({
     options: {},
     modelsDir: 'models',
   },
+    runtimeConfig: {
+      apiKey: "",
+      authDomain: "",
+      databaseURL: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId:"",
+      appId: "",
+      measurementId: ""
+  },
 });

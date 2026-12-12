@@ -40,10 +40,8 @@ const localSearch = ref("")
 const searchboxOpen = ref(false);
 const recentSearch = ref<SearchHistory[]>([]);
 
-
 const searchTerm =  computed(() => query.value.search);
 const isSearchPage =  computed(() => {
-    console.log(route)
     return route.path === '/busca';
 });
 
@@ -70,7 +68,6 @@ async function deleteHistory(id: string) {
             method: 'DELETE',
         })
         const index = recentSearch.value.findIndex(history => history._id === id)
-        console.log(index);
         if (index > -1) {
             recentSearch.value.splice(index, 1);
         }

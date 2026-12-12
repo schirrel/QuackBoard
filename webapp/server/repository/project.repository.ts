@@ -48,6 +48,7 @@ export const ProjectRepository = {
           client: 1,
           startDate: 1,
           endDate: 1,
+          image: 1,
           favoritedAt: { $arrayElemAt: ["$favoriteData.createdAt", 0] },
           favorited: { $gt: [{ $size: "$favoriteData" }, 0] },
         },
@@ -57,6 +58,27 @@ export const ProjectRepository = {
   async create(newProject: ProjectDTO) {
     try {
       return await new ProjectSchema(newProject).save();
+    } catch (error) {
+      return error;
+    }
+  },
+  async update(updateProject: ProjectDTO) {
+    const { name, client, startDate, endDate, image, _id } = updateProject;
+    try {
+      return await ProjectSchema.updateOne(
+        { _id: _id },
+        { $set: { name, client, startDate, endDate, image } }
+      )
+    } catch (error) {
+      return error;
+    }
+  },
+  async setImage(id: string, image: string) {
+    try {
+      return await ProjectSchema.updateOne(
+        { _id: id },
+        { $set: { image } }
+      )
     } catch (error) {
       return error;
     }

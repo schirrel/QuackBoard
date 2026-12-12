@@ -4,13 +4,12 @@
             <ULink raw to="/" class="p-0 mb-2 text-purple-900 text-xs">
                 <UIcon name="i-lucide-arrow-left" />
                 Voltar
-            </ULink >
+            </ULink>
             <TextHeading level="2">Novo projeto</TextHeading>
         </nav>
 
         <div class="new-project_form_wrapper border flex relative w-full rounded ">
-            <UForm 
-                :schema="schema" :state="state" class="new-project_form flex flex-col w-full m-auto space-y-4"
+            <UForm :schema="schema" :state="state" class="new-project_form flex flex-col w-full m-auto space-y-4"
                 @submit="onSubmit">
                 <UFormField label="Nome do projeto" hint="(Obrigatório)" name="name" class="form-field">
                     <UInput v-model="state.name" class="w-full" />
@@ -57,7 +56,21 @@ const state = reactive<Partial<Schema>>({
     endDate: undefined
 })
 
-const file = ref(null);
+const file = ref<string | Blob>("");
+
+async function uploadFiles(id: string) {
+    if (file.value) {
+        const fd = new FormData();
+        fd.append('files', file.value);
+        try {
+            await $fetch(`/api/project/${id}`, { method: 'POST', body: fd });
+        } catch (error) {
+            console.log('Error uploading files:', error);
+        }
+    }
+
+    navigateTo(`/project/${id}`)
+}
 
 async function onSubmit(event: FormSubmitEvent<Schema>) {
     if (loading.value) {
@@ -66,14 +79,13 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     loading.value = true;
     try {
         const finalBody = {
-            ...event.data,
-            user: userId.value
+            ...event.data
         }
-       const response =  await $fetch('/api/project', {
+        const response = await $fetch<ProjectDTO>('/api/project', {
             method: 'POST',
             body: finalBody,
         });
-        navigateTo(`/project/${response._id}`)
+        uploadFiles(response._id);
     } catch (err) {
         // todo
         console.log(err);

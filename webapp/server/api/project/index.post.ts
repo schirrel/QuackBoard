@@ -1,9 +1,10 @@
-import { ProjectSchema } from "../../models/project.schema";
+import { ProjectService } from '../../services/project.service';
 
 export default defineEventHandler(async (event) => {
   const body = await readBody(event);
+  body.user = event.context.user;
   try {
-    const newProject = await new ProjectSchema(body).save();
+    const newProject = await ProjectService.create(body);
     setResponseStatus(event, 201)
     return newProject;
   } catch (error) {
