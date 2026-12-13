@@ -16,10 +16,10 @@ export const ProjectService = {
         }
     },
     async remove(id: string) {
-        await ProjectService.deleteOldImage(id)
+        fireAndForget(ProjectService.deleteOldImage(id));
         return ProjectRepository.remove(id);
     },
-    async setImage(id: string, imagerUrl: string) {
+    async setImage(id: string, imagerUrl: string) { 
         return ProjectRepository.setImage(id, imagerUrl);
     },
     async update(updateProject: ProjectDTO) {

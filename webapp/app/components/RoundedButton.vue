@@ -15,6 +15,8 @@
 
 <script setup lang="ts">
 const emits = defineEmits(['click']);
+const slots = useSlots();
+
 const props = defineProps({
     disabled: {
         type: Boolean,
@@ -77,6 +79,10 @@ const props = defineProps({
     }
 })
 
+const isIconOnly = computed(() => {
+    return !props.label && !slots?.default?.()?.[0]
+})
+
 const customClass = computed(() => {
     let cssClass = 'button-base ';
     if (['lg', 'xl'].includes(props.size)) {
@@ -88,11 +94,16 @@ const customClass = computed(() => {
     if (['xs'].includes(props.size)) {
         cssClass+=' font-xs button-xs ';
     }
-    if (props.color === 'white' && props.variant === 'solid'){        
-        cssClass+=' bg-white border-white';
+    if (props.color === 'white'){        
+        if (props.variant === 'solid'){        
+            console.log("variant", props.variant)
+            cssClass+=' bg-white text-primary hover:bg-white hover:text-primary active:bg-white active:text-primary ';
+        } else  if (props.variant === 'ghost'){        
+            cssClass+=' text-white font-bold';
+        }
     }
-    if (props.color === 'white' && props.variant === 'ghost'){        
-        cssClass+=' text-white font-bold';
+    if (isIconOnly.value) {
+        cssClass +=" button--icon-only"
     }
     return cssClass
 })
@@ -106,7 +117,8 @@ const customClass = computed(() => {
 .button-sm {
     padding-block: 9px;
 }
-.button-xs{
+.button-xs, 
+.button--icon-only {
     padding-inline: 9px;
     padding-block: 9px;
 }

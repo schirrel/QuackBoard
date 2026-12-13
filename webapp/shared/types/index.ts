@@ -13,6 +13,16 @@ export interface Project {
   favorited?: boolean;
   image?: string;
 }
+
+export interface ProjectAPI {
+    _id: string
+    name?: string
+    client?: string
+    startDate?: string
+    endDate?: string
+    image?: string
+}
+
 export interface ProjectSeachQuery {
   sortBy: string;
   onlyFav?: boolean | string;
@@ -38,6 +48,7 @@ export interface MultiPartData {
 export type ProjectDTO = Partial<Project> & {
   _id: string
 };
+
 
 
 export type SortingFunction<T> = (a: T, b: T) => number;

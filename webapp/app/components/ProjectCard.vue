@@ -15,7 +15,7 @@
                         class="rounded-full cursor-pointer bg-white text-primary hover:bg-white hover:text-primary active:bg-white active:text-primary" />
                 </UDropdownMenu>
             </div>
-            <img :src="image" :alt="`Imagem do projeto ${project.name}`" aria-hidden class="project-image">
+            <img :src="image" width="344" height="232" :alt="`Imagem do projeto ${project.name}`" aria-hidden class="project-image">
         </div>
 
         <div class="project-card__body p-6">

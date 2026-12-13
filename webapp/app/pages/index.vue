@@ -1,5 +1,5 @@
 <template>
-  <section class="w-full h-full">
+  <section class="w-full">
     <ProjectsEmptyState v-if="!query.onlyFav && !projects?.length" @click="createNewProjectClick" />
     <section v-else class="flex flex-col gap-6 projects-grid w-full">
       <div class="project-grid__title flex justify-between w-full">

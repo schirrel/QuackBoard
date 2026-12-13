@@ -1,16 +1,14 @@
 <template>
     <section class="w-full">
         <nav class="flex flex-col relative w-full my-4 py-4">
-            <UButton 
-                icon="i-lucide-arrow-left" class="p-0 mb-2 text-purple-900" variant="link" size="sm"
+            <UButton icon="i-lucide-arrow-left" class="p-0 mb-2 text-purple-900" variant="link" size="sm"
                 @click="navigateTo('/')">Voltar</UButton>
             <TextHeading v-if="project" level="2">Projeto {{ project.name }}</TextHeading>
         </nav>
-       
+
 
         <div class="new-project_form_wrapper border flex relative w-full rounded ">
-            <UForm 
-                :schema="schema" :state="state" class="new-project_form flex flex-col w-full m-auto space-y-4"
+            <UForm :schema="schema" :state="state" class="new-project_form flex flex-col w-full m-auto space-y-4"
                 @submit="onSubmit">
                 <UFormField label="Nome do projeto" hint="(Obrigatório)" name="name" class="form-field">
                     <UInput v-model="state.name" class="w-full" />
@@ -28,54 +26,74 @@
                         <DatePicker v-model="state.endDate" />
                     </UFormField>
                 </div>
-                <UploadArea v-model="file" />
+
+                <UFormField label="Capa do Projeto" class="w-full">
+                    <div v-if="project.image" class="rounded-lg overflow-hidden w-full h-[395px]">
+                        <RoundedButton class="absolute right-6 top-6 shadow" variant="solid" color="white"
+                            icon='i-ic-baseline-delete-outline' size="md" @click="removeImage" />
+                        <img :src="project.image" :alt="`Foto de capa do projeto ${project.name}`">
+                    </div>
+                    <UploadArea v-else v-model="file" />
+                </UFormField>
                 <RoundedButton size="xl" type="submit">
                     Salvar Projeto
                 </RoundedButton>
 
             </UForm>
         </div>
-        
+
     </section>
 </template>
 
 <script setup lang="ts">
 import type * as z from 'zod'
 import { schema } from '../../schemas/new-project'
+import type { ProjectAPI } from '~~/shared/types';
+import type { FormSubmitEvent } from '@nuxt/ui';
 const route = useRoute()
-const projectId = computed(() =>  `project-${route.params.id}`)
-
-// When the route changes and userId updates, the data will be automatically refetched
-const { data: project } = await useAsyncData(
-  projectId,
-  () => $fetch(`/api/project/${route.params.id}`),
-)
-
+const project = ref<ProjectAPI>({
+    _id: "",
+    name: "",
+    client: "",
+    startDate: "",
+    endDate: "",
+    image: ""
+})
 type Schema = z.output<typeof schema>
 
 const state = reactive<Partial<Schema>>({
     name: project.value?.name,
     client: project.value?.client,
-    startDate: project.value?.startDate?.slice(0, 10),
-    endDate: project.value?.endDate?.slice(0, 10),
+    startDate: undefined,
+    endDate: undefined,
 })
 
-const file = ref(null);
+const file = ref();
 const loading = ref(false);
 
 
 async function uploadFiles() {
-    if(!file.value) {
+    if (!file.value || !project.value) {
         return;
     }
     console.dir("file.value", file.value);
-  const fd = new FormData();
+    const fd = new FormData();
     fd.append('files', file.value);
-  try {
-    await $fetch(`/api/project/${project.value._id}`, { method: 'POST', body: fd });
-  } catch (error) {
-    console.log('Error uploading files:', error);
-  }
+    try {
+        await $fetch(`/api/project/${project.value._id}`, { method: 'POST', body: fd });
+    } catch (error) {
+        console.log('Error uploading files:', error);
+    }
+}
+
+function removeImage() {
+    console.log('removeImage', project.value);
+    if (!project.value) {
+        return;
+    }
+
+    project.value.image = undefined;
+    console.log('removeImage', project.value.image);
 }
 
 async function onSubmit(event: FormSubmitEvent<Schema>) {
@@ -84,12 +102,10 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     }
     loading.value = true;
     try {
-    //    const response =  await $fetch('/api/projects', {
-    //         method: 'POST',
-    //         body: event.data,
-    //     });
-    //     navigateTo(`/project/${response._id}`)
-    
+        await $fetch('/api/projects/' + route.params.id, {
+            method: 'PUT',
+            body: event.data,
+        });
         uploadFiles();
     } catch (err) {
         // todo
@@ -99,6 +115,15 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     }
 
 }
+
+onMounted(async () => {
+    project.value = await $fetch<ProjectAPI>(`/api/project/${route.params.id}`)
+
+    state.name = project.value?.name
+    state.client = project.value?.client
+    state.startDate = project.value?.startDate?.slice(0, 10)
+    state.endDate = project.value?.endDate?.slice(0, 10)
+})
 
 
 </script>

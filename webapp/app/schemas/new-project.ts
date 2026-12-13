@@ -24,11 +24,11 @@ export const schema = z.object({
     },
   ),
   client: z.string("Por favor, digite ao menos uma palavra"),
-  startDate:z.custom<CalendarDate>(
+  startDate:z.custom<CalendarDate | string>(
    val => dateValidation(val),
     { message: 'Selecione uma data válida' }
   ),
-  endDate: z.custom<CalendarDate>(
+  endDate: z.custom<CalendarDate | string>(
    val => dateValidation(val),
     { message: 'Selecione uma data válida' }
   )
