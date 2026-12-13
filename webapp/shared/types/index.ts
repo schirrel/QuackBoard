@@ -47,6 +47,7 @@ export interface MultiPartData {
 
 export type ProjectDTO = Partial<Project> & {
   _id: string
+  name: string
 };
 
 

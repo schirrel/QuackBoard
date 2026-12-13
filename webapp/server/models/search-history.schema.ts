@@ -1,7 +1,11 @@
 import { defineMongooseModel } from '#nuxt/mongoose'
 import { COLLECTION_NAMES } from './collections'
 
- const SearchHistorySchema = defineMongooseModel({
+export interface SearchHistory {
+  userId: string
+  query: string
+}
+const SearchHistorySchemaModel = defineMongooseModel<SearchHistory>({
   name: 'SearchHistory',
   schema: {
     userId: { type: String, required: true },
@@ -13,4 +17,4 @@ import { COLLECTION_NAMES } from './collections'
   },
 })
 
-export { SearchHistorySchema }
+export { SearchHistorySchemaModel }

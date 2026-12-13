@@ -1,11 +1,15 @@
+import { SearchHistoryService } from "~~/server/services/search-history.service";
+
 export default defineEventHandler((event) => {
-  const id = getRouterParam(event, 'id')
-  const cookies = parseCookies(event)
-  const userId = cookies['session'];
+  const id = getRouterParam(event, 'id');
+
+  if (!id) {
+    throw createError({ statusCode: 404 });
+  }
   try {
-    return SearchHistorySchema.deleteOne({ userId, _id: id})
+    return SearchHistoryService.delete(event.context.user, id);
   }
   catch (error) {
-    return error
+    throw createError(error instanceof Error ? error.message : String(error));
   }
 })

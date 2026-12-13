@@ -8,6 +8,10 @@ export default defineEventHandler(async (event) => {
     setResponseStatus(event, 201)
     return newProject;
   } catch (error) {
-    return error;
+    if (error instanceof Error) {
+      return createError({ statusCode: 500, statusMessage: error.message });
+    }
+
+    return createError({ statusCode: 500, statusMessage: String(error) });
   }
 });

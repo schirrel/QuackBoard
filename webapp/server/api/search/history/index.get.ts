@@ -1,10 +1,10 @@
+import { SearchHistoryService } from "~~/server/services/search-history.service";
+
 export default defineEventHandler(async (event) => {
-   const cookies = parseCookies(event)
-    const userId = cookies['session'];
   try {
-    return await SearchHistorySchema.where({ userId }).sort('-timestamp')
+    return SearchHistoryService.findByUserId(event.context.user);
   }
   catch (error) {
-    return error
+    throw createError(error instanceof Error ? error.message : String(error));
   }
 })

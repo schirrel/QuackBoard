@@ -1,11 +1,10 @@
-import { SearchHistorySchema } from '../models/search-history.schema'
+import type { SearchHistory} from '../models/search-history.schema';
+import { BaseRepository } from './base.repository';
 
-export const SearchHistoryRepository = {
-  async findByUserId(userId: string) {
-    return SearchHistorySchema.where({ userId }).sort('-createdAt')
-  },
-
-  async remove(userId:string, id: string) {
-    return SearchHistorySchema.deleteOne({ userId, _id: id})
-  }
+export class _SearchHistoryRepository extends BaseRepository<string, SearchHistory> {
+    async findByUserId(id: string) {
+        return this.schema.find({ userId: id}).limit(5).sort('-updatedAt')
+    }
 }
+
+export const SearchHistoryRepository = new _SearchHistoryRepository(SearchHistorySchemaModel);
