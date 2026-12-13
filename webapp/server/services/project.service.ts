@@ -1,33 +1,28 @@
-import type { MultiPartData, ProjectListParams } from '~~/shared/types';
+import type { MultiPartData, Project, ProjectListParams } from '~~/shared/types';
 import { ProjectRepository } from '../repository/project.repository';
 import { removeFile, uploadFile } from "~~/server/services/storage.service";
+import { BaseService } from './base.service';
 
-export const ProjectService = {
-    async findById(id: string) {
-        return ProjectRepository.findById(id);
-    },
+class _ProjectService extends BaseService<string, Project> {
+    constructor() {
+        super(ProjectRepository)
+    }
     async list(params: ProjectListParams) {
         return ProjectRepository.list(params);
-    },
+    }
     async deleteOldImage(id: string) {
-        const project = await ProjectService.findById(id);
+        const project = await this.findById(id);
         if(project?.image) {
             await removeFile(project.image as unknown as string)
         }
-    },
-    async remove(id: string) {
-        fireAndForget(ProjectService.deleteOldImage(id));
-        return ProjectRepository.remove(id);
-    },
+    }
+    async delete(id: string) {
+        fireAndForget(this.deleteOldImage(id));
+        return ProjectRepository.delete(id);
+    }
     async setImage(id: string, imagerUrl: string) { 
         return ProjectRepository.setImage(id, imagerUrl);
-    },
-    async update(updateProject: ProjectDTO) {
-        return ProjectRepository.update(updateProject);
-    },
-    async create(newProject: ProjectDTO) {
-        return ProjectRepository.create(newProject);
-    },
+    }
     async uploadImage({ id, userId }: { id: string, userId: string}, formData:  MultiPartData[]) {
 
         const imagePart = formData?.find((item) => item.type?.includes('image'));
@@ -35,7 +30,7 @@ export const ProjectService = {
             throw createError({ statusCode: 400, statusMessage: 'Nenhum arquivo de imagem enviado' })
         }
 
-        await ProjectService.deleteOldImage(id);
+        await this.deleteOldImage(id);
 
         const fileName = imagePart.filename ?? 'arquivo.png'
         const sourceName = fileName.split('.');
@@ -50,3 +45,5 @@ export const ProjectService = {
         return updated;
     }
 }
+
+export const ProjectService = new _ProjectService();

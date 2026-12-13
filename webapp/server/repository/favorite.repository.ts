@@ -1,10 +1,12 @@
 import { COLLECTION_NAMES } from "../models/collections";
-import { FavoriteSchema } from "../models/favorites.schema";
+import { FavoriteSchemaModel } from "../models/favorites.schema";
 import mongoose from "mongoose";
+import { BaseRepository } from "./base.repository";
 
-export const FavoriteRepository = {
+export class _FavoriteRepository extends BaseRepository<string, Favorite> {
   async findByUserId(userId: string, sort: Record<string, 1 | -1>) {
-    return FavoriteSchema.aggregate([
+    console.log("_FavoriteRepository.findByUserId")
+    return this.schema.aggregate([
       { $match: { userId } },
       {
         $lookup: {
@@ -23,27 +25,20 @@ export const FavoriteRepository = {
           client: "$projectData.client",
           startDate: "$projectData.startDate",
           endDate: "$projectData.endDate",
+          image: "$projectData.image",
           favorited: { $literal: true },
           favoritedAt: "$createdAt",
         },
       },
     ]);
-  },
-
-  async create(userId: string, projectId: string) {
-    return FavoriteSchema.create({
-      userId,
-      projectId: new mongoose.Types.ObjectId(projectId),
-    });
-  },
-
-  async remove(id: string) {
-    return FavoriteSchema.deleteOne({ _id: id });
-  },
+  }
   async findByUserAndProject(userId: string, projectId: string) {
-  return FavoriteSchema.findOne({
-    userId,
-    projectId: new mongoose.Types.ObjectId(projectId)
-  })
-},
-};
+    return this.schema.findOne({
+      userId,
+      projectId: new mongoose.Types.ObjectId(projectId)
+    })
+  }
+}
+
+
+export const FavoriteRepository = new _FavoriteRepository(FavoriteSchemaModel);

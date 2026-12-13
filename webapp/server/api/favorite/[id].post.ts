@@ -7,7 +7,11 @@ export default defineEventHandler(async (event) => {
   }
   try {
     return FavoriteService.toggleFavorite(event.context.user, id)
-  } catch (error) {
-    return error;
+  }  catch (error) {
+    if (error instanceof Error) {
+      return createError({ statusCode: 500, statusMessage: error.message });
+    }
+
+    return createError({ statusCode: 500, statusMessage: String(error) });
   }
 });

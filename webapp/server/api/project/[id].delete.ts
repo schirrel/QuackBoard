@@ -7,5 +7,5 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404 });
   }
 
-  await ProjectService.remove(id);
+  await ProjectService.delete(id);
 });

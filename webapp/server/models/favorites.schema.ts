@@ -2,7 +2,7 @@ import { defineMongooseModel } from '#nuxt/mongoose'
 import { COLLECTION_NAMES } from './collections'
 import { Schema } from 'mongoose'
 
-export const FavoriteSchema = defineMongooseModel({
+export const FavoriteSchemaModel = defineMongooseModel({
   name: 'Favorite',
   schema: {
     userId: { type: String, required: true, index: true },

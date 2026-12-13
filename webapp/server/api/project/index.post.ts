@@ -2,7 +2,7 @@ import { ProjectService } from '../../services/project.service';
 
 export default defineEventHandler(async (event) => {
   const body = await readBody(event);
-  body.user = event.context.user;
+  body.userId = event.context.user;
   try {
     const newProject = await ProjectService.create(body);
     setResponseStatus(event, 201)

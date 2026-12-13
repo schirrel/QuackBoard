@@ -1,10 +1,9 @@
 import { defineMongooseModel } from '#nuxt/mongoose'
 import { COLLECTION_NAMES } from './collections'
-
  const ProjectSchema = defineMongooseModel({
   name: 'Project',
   schema: {
-    user: { type: String, required: true },
+    userId: { type: String, required: true },
     name: { type: String, required: true },
     client: { type: String, required: true },
     startDate: { type: Date, required: true },

@@ -1,4 +1,3 @@
-import type { SearchHistory} from '../models/search-history.schema';
 import { BaseRepository } from './base.repository';
 
 export class _SearchHistoryRepository extends BaseRepository<string, SearchHistory> {

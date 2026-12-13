@@ -1,8 +1,28 @@
 import type { ObjectId } from "mongoose";
 
-export interface Project {
+export interface BaseModel {
   _id: ObjectId | string;
-  user: string;
+  userId: string;
+}
+export interface Project extends BaseModel {
+  _id: string
+  name: string
+  client: string
+  startDate: string
+  endDate: string
+  image?: string
+}
+
+export interface SearchHistory extends BaseModel {
+  query: string
+}
+export interface Favorite extends BaseModel {
+  userId: string
+  projectId: string
+}
+export interface ProjectAggregation {
+  _id: ObjectId | string;
+  userId: string;
   name: string;
   client: string;
   createdAt: string;
@@ -14,38 +34,24 @@ export interface Project {
   image?: string;
 }
 
-export interface ProjectAPI {
-    _id: string
-    name?: string
-    client?: string
-    startDate?: string
-    endDate?: string
-    image?: string
-}
-
 export interface ProjectSeachQuery {
   sortBy: string;
   onlyFav?: boolean | string;
   search?: string;
 }
 export interface ProjectListParams extends ProjectSeachQuery {
-  user: string;
-}
-
-export interface SearchHistory {
-  _id: string;
   userId: string;
-  query: string;
 }
+
 export interface MultiPartData {
-    data: Buffer;
-    name?: string;
-    filename?: string;
-    type?: string;
+  data: Buffer;
+  name?: string;
+  filename?: string;
+  type?: string;
 }
 
 
-export type ProjectDTO = Partial<Project> & {
+export type ProjectDTO = Partial<ProjectAggregation> & {
   _id: string
   name: string
 };

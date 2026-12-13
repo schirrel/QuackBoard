@@ -1,12 +1,13 @@
-import type { ProjectDTO, ProjectListParams } from "~~/shared/types";
+import type { ProjectListParams } from "~~/shared/types";
 import { ProjectSchema } from "../models/project.schema";
 import { COLLECTION_NAMES } from "../models/collections";
 import { SortUtils } from '../utils/SortUtils';
+import { BaseRepository } from "./base.repository";
 
-export const ProjectRepository = {
-  async findById(id: string) {
-    return ProjectSchema.findById(id);
-  },
+export class _ProjectRepository extends BaseRepository<string, Project> {
+  async findByUserId(id: string) {
+    return this.schema.find({ userId: id }).limit(5).sort('-updatedAt')
+  }
   async list(params: ProjectListParams) {
     const sort = Object.fromEntries(
       Object.entries(SortUtils.parseSortString(params.sortBy)).map(([field, order]) => [
@@ -15,7 +16,7 @@ export const ProjectRepository = {
       ]),
     );
     const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const match: Record<string, unknown> = { user: params.user };
+    const match: Record<string, unknown> = { userId: params.userId };
     if (params.search) {
       match.name = { $regex: escapeRegex(params.search), $options: "i" };
     }
@@ -31,7 +32,7 @@ export const ProjectRepository = {
                 $expr: {
                   $and: [
                     { $eq: ["$projectId", "$$projectId"] },
-                    { $eq: ["$userId", params.user] },
+                    { $eq: ["$userId", params.userId] },
                   ],
                 },
               },
@@ -54,25 +55,7 @@ export const ProjectRepository = {
         },
       },
     ]);
-  },
-  async create(newProject: ProjectDTO) {
-    try {
-      return await new ProjectSchema(newProject).save();
-    } catch (error) {
-      return error;
-    }
-  },
-  async update(updateProject: ProjectDTO) {
-    const { name, client, startDate, endDate, image, _id } = updateProject;
-    try {
-      return await ProjectSchema.updateOne(
-        { _id: _id },
-        { $set: { name, client, startDate, endDate, image } }
-      )
-    } catch (error) {
-      return error;
-    }
-  },
+  }
   async setImage(id: string, image: string) {
     try {
       return await ProjectSchema.updateOne(
@@ -82,8 +65,7 @@ export const ProjectRepository = {
     } catch (error) {
       return error;
     }
-  },
-  async remove(id: string) {
-    return ProjectSchema.deleteOne({ _id: id })
   }
-};
+}
+export const ProjectRepository = new _ProjectRepository(ProjectSchema);
+

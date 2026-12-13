@@ -7,20 +7,23 @@ export default defineEventHandler(async (event) => {
   const onlyFav = query.onlyFav === 'true';
   if (onlyFav) {
     return FavoriteService.listUserFavorites({
-      user: event.context.user,
+      userId: event.context.user,
       sortBy,
     });
   }
 
   try {
     const result = await ProjectService.list({
-      user: event.context.user,
+      userId: event.context.user,
       sortBy,
       search: query.search,
     });
     return result;
   } catch (error) {
-    console.error(error);
-    return error;
+    if (error instanceof Error) {
+      return createError({ statusCode: 500, statusMessage: error.message });
+    }
+
+    return createError({ statusCode: 500, statusMessage: String(error) });
   }
 });
