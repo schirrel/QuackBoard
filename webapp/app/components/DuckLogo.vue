@@ -1,5 +1,5 @@
 <template>
-    <span class="logo">
+    <span class="logo" aria-hidden aria-label="Logo do projeto Gerenciador de Projetos">
         <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
             <g>
                 <path
@@ -16,17 +16,20 @@
                     fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint2_linear_0_1)" />
             </g>
             <defs>
-                <linearGradient id="paint0_linear_0_1" x1="5097.12" y1="10705.1" x2="10662.6" y2="16036.6"
+                <linearGradient
+id="paint0_linear_0_1" x1="5097.12" y1="10705.1" x2="10662.6" y2="16036.6"
                     gradientUnits="userSpaceOnUse">
                     <stop stop-color="#FFC367" />
                     <stop offset="1" stop-color="#FC8A00" />
                 </linearGradient>
-                <linearGradient id="paint1_linear_0_1" x1="-7183.63" y1="8031.29" x2="-5360.8" y2="9777.49"
+                <linearGradient
+id="paint1_linear_0_1" x1="-7183.63" y1="8031.29" x2="-5360.8" y2="9777.49"
                     gradientUnits="userSpaceOnUse">
                     <stop stop-color="#FFC367" />
                     <stop offset="1" stop-color="#FC8A00" />
                 </linearGradient>
-                <linearGradient id="paint2_linear_0_1" x1="-6062.48" y1="8876.93" x2="10491.9" y2="41465.2"
+                <linearGradient
+id="paint2_linear_0_1" x1="-6062.48" y1="8876.93" x2="10491.9" y2="41465.2"
                     gradientUnits="userSpaceOnUse">
                     <stop stop-color="#695CCD" />
                     <stop offset="1" stop-color="#2C0063" />
