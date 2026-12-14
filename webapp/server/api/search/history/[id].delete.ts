@@ -1,14 +1,18 @@
 import { SearchHistoryService } from '~~/server/services/search-history.service'
 
-export default defineEventHandler((event) => {
+export default defineEventHandler(async (event) => {
   const id = getRouterParam(event, 'id')
 
   if (!id) {
-    throw createError({ statusCode: 404, statusMessage: 'Projeto não encontrado' })
+    throw createError({ statusCode: 404, statusMessage: 'Historico de pesquisa não encontrado' })
   }
   try {
-    return SearchHistoryService.delete(event.context.user, id)
+    return await SearchHistoryService.delete(event.context.user, id)
   } catch (error) {
-    throw createError(error instanceof Error ? error.message : String(error))
+    if (error instanceof AuthorizationError) {
+      return createError({ statusCode: 403, statusMessage: error.message })
+    }
+
+    return createError({ status: 404, message: 'Historico de pesquisa não encontrado' })
   }
 })

@@ -15,9 +15,6 @@ O banco de dados utilizei o mongo, por ser de facil inicialização, não necess
 Optei por criar ele localmente com docker, mas para o deploy de preview vou utilizar o Atlas oficial da Mongo.
 
 
-
-
-
 - Datas
 Decidi usar string com apenas dia mes e ano para facilitar, ja que data sempre da um trabalho quando manipulada, mas em projetos de produção com validação mais complexa, usaria tempo com timestamp
 
@@ -33,6 +30,38 @@ Eu tive duas interpretações e implementei as duas:
 ** uma busca texto onde busca direto no banco todos com aquele tesxto.
 
 --------
+
+# Rodando o projeto localmente:
+
+## env
+O projeto necessida de uma url mongodb e de um firebase storage para salvar as imagems.
+```
+NUXT_MONGOOSE_URI=
+NUXT_API_KEY=
+NUXT_AUTH_DOMAIN=
+NUXT_DATABASE_URL=
+NUXT_PROJECT_ID=
+NUXT_STORAGE_BUCKET=
+NUXT_MESSAGING_SENDER_ID=
+NUXT_APP_ID=
+NUXT_MEASUREMENT_ID=
+```
+
+## Dentro do container
+```sh
+cd infra 
+docker compose up -d
+```
+
+## Apenas o banco no container
+```sh
+ cd infra 
+ docker compose up database -d
+ cd ../webapp
+ npm install && npm run dev
+```
+-------
+
 
 
 # Nuxt Minimal Starter

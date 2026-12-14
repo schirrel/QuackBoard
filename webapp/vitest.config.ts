@@ -19,8 +19,7 @@ export default defineConfig({
         test: {
           name: 'unit',
           include: ['test/unit/**/*.{test,spec}.ts'],
-          environment: 'node',
-          setupFiles: ['test/unit/setup.ts']
+          environment: 'node'
         }
       },
       await defineVitestProject({
