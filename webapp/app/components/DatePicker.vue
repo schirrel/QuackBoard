@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { formFieldInjectionKey } from '#ui/composables/useFormField';
 import { parseDate, type CalendarDate } from '@internationalized/date';
-import { defineModel } from 'vue';
 
-const model = defineModel<string, string, CalendarDate | null, CalendarDate | null>({
+type DatePickerModel = CalendarDate | null;
+
+const model = defineModel<string, string, DatePickerModel, DatePickerModel>({
 	get(v) {
 		return v ? parseDate(v) : null;
 	},

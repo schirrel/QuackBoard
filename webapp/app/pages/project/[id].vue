@@ -8,122 +8,89 @@
 
 
         <div class="new-project_form_wrapper border flex relative w-full rounded ">
-            <UForm :schema="schema" :state="state" class="new-project_form flex flex-col w-full m-auto space-y-4"
-                @submit="onSubmit">
-                <UFormField label="Nome do projeto" hint="(Obrigatório)" name="name" class="form-field">
-                    <UInput v-model="state.name" class="w-full" />
-                </UFormField>
+            <ProjectForm :project="project" @submit="onSubmit" />
 
-                <UFormField label="Cliente" hint="(Obrigatório)" class="w-full form-field" name="client">
-                    <UInput v-model="state.client" class="w-full" />
-                </UFormField>
-
-                <div class="grid grid-cols-2 gap-6 w-full">
-                    <UFormField class="w-full form-field" label="Data de Início" hint="(Obrigatório)" name="startDate">
-                        <DatePicker v-model="state.startDate" />
-                    </UFormField>
-                    <UFormField class="w-full form-field" label="Data Final" hint="(Obrigatório)" name="endDate">
-                        <DatePicker v-model="state.endDate" />
-                    </UFormField>
-                </div>
-
-                <UFormField label="Capa do Projeto" class="w-full">
-                    <div v-if="project.image" class="rounded-lg overflow-hidden w-full h-[395px]">
-                        <RoundedButton class="absolute right-6 top-6 shadow" variant="solid" color="white"
-                            icon='i-ic-baseline-delete-outline' size="md" @click="removeImage" />
-                        <img :src="project.image" :alt="`Foto de capa do projeto ${project.name}`">
-                    </div>
-                    <UploadArea v-else v-model="file" />
-                </UFormField>
-                <RoundedButton size="xl" type="submit">
-                    Salvar Projeto
-                </RoundedButton>
-
-            </UForm>
         </div>
 
     </section>
 </template>
 
 <script setup lang="ts">
-import type * as z from 'zod'
-import { schema } from '../../schemas/new-project'
-import type { ProjectAPI } from '~~/shared/types';
 import type { FormSubmitEvent } from '@nuxt/ui';
+import type { ProjectStateForm, ProjectFormSchema } from '~/schemas/new-project';
+
+type OnSubmitParams = { formEvent: FormSubmitEvent<ProjectFormSchema>, file?: File, project: ProjectStateForm };
+
 const route = useRoute()
-const project = ref<ProjectAPI>({
-    _id: "",
-    name: "",
-    client: "",
-    startDate: "",
-    endDate: "",
-    image: ""
-})
-type Schema = z.output<typeof schema>
 
-const state = reactive<Partial<Schema>>({
-    name: project.value?.name,
-    client: project.value?.client,
-    startDate: undefined,
-    endDate: undefined,
-})
+const { data: project, error } = await useFetch<Project>(`/api/project/${route.params.id}`)
 
-const file = ref();
-const loading = ref(false);
+if (!project.value) {
+    throw createError({
+        statusCode: error.value?.statusCode ?? 404,
+        message: 'Não foi possível carregar o projeto',
+        fatal: true,
+    })
+}
 
+const toast = useToast()
+const uploadLoadingModal = useUploadLoading();
+const globalLoading = useGlobalLoading();
 
-async function uploadFiles() {
-    if (!file.value || !project.value) {
-        return;
-    }
-    console.dir("file.value", file.value);
+async function uploadFiles(file: File) {
+    uploadLoadingModal.open(project.value!.name);
     const fd = new FormData();
-    fd.append('files', file.value);
+    fd.append('files', file);
     try {
-        await $fetch(`/api/project/${project.value._id}`, { method: 'POST', body: fd });
+        await $fetch(`/api/project/${project.value!._id}`, { method: 'POST', body: fd });
     } catch (error) {
-        console.log('Error uploading files:', error);
-    }
-}
-
-function removeImage() {
-    console.log('removeImage', project.value);
-    if (!project.value) {
-        return;
-    }
-
-    project.value.image = undefined;
-    console.log('removeImage', project.value.image);
-}
-
-async function onSubmit(event: FormSubmitEvent<Schema>) {
-    if (loading.value) {
-        return;
-    }
-    loading.value = true;
-    try {
-        await $fetch('/api/projects/' + route.params.id, {
-            method: 'PUT',
-            body: event.data,
-        });
-        uploadFiles();
-    } catch (err) {
-        // todo
-        console.log(err);
+        console.warn('Error uploading files:', error);
+        toast.add({
+            title: 'Oops',
+            description: `Não foi possivel eviar a imagem deste projeto.`,
+            duration: 0
+        })
     } finally {
-        loading.value = false;
+        uploadLoadingModal.close()
     }
-
 }
 
-onMounted(async () => {
-    project.value = await $fetch<ProjectAPI>(`/api/project/${route.params.id}`)
+async function onSubmit(event: OnSubmitParams) {
+    if (globalLoading.isVisible.value) {
+        return;
+    }
+    const projectToUpdate = {
+        _id: project.value!._id,
+        userId: project.value!.userId,
+        name: event.project.name,
+        client: event.project.client,
+        startDate: event.project.dateRange.start,
+        endDate: event.project.dateRange.end,
+        image: event.project.image
+    }
 
-    state.name = project.value?.name
-    state.client = project.value?.client
-    state.startDate = project.value?.startDate?.slice(0, 10)
-    state.endDate = project.value?.endDate?.slice(0, 10)
-})
+    if (projectEquals(project.value!, projectToUpdate)) {
+        globalLoading.open();
+        try {
+            await $fetch('/api/project/' + project.value!._id, {
+                method: 'PUT',
+                body: projectToUpdate,
+            });
+        } catch (error) {
+            console.warn('Error saving project:', error);
+            toast.add({
+                title: 'Oops',
+                description: `Não foi possivel seste projeto.`,
+                duration: 0
+            })
+        } finally {
+            globalLoading.close();
+        }
+    }
+    if (event.file) {
+        uploadFiles(event.file);
+    }
+}
 
 
 </script>

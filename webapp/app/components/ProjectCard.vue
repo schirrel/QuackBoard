@@ -3,15 +3,18 @@
     <article class="project-card relative border border-muted hover:border-primary rounded-xl bg-white overflow-hidden">
         <div class="project-card__header relative">
             <div class="flex justify-end gap-2 absolute! right-0 bottom-0 z-10  p-4">
-                <UButton variant="link"
+                <UButton
+variant="link"
                     :icon="favorited ? 'i-material-symbols-light-kid-star-sharp' : 'i-material-symbols-light-kid-star-outline-sharp'"
                     class="rounded-full cursor-pointer text-xl" color="white"
                     :class="favorited ? 'text-warning' : 'text-white'" @click="favorite" />
-                <UDropdownMenu size="xl" arrow :items="items" :content="{
+                <UDropdownMenu
+size="xl" arrow :items="items" :content="{
                     align: 'end',
                     side: 'bottom'
                 }" :ui="{ content: 'w-48', arrow: 'fill-bg bg-red stroke-default' }">
-                    <UButton icon="i-lucide-ellipsis" variant="solid"
+                    <UButton
+icon="i-lucide-ellipsis" variant="solid"
                         class="rounded-full cursor-pointer bg-white text-primary hover:bg-white hover:text-primary active:bg-white active:text-primary" />
                 </UDropdownMenu>
             </div>
@@ -20,7 +23,7 @@
 
         <div class="project-card__body p-6">
             <TextHeading class="project-card_title" level="3">
-                <span v-html="projectName"></span>
+                <span ref="projectName"> {{ project.name }} </span>
             </TextHeading>
 
             <span><strong class="text-muted">Cliente:</strong> {{ project.client }}</span>
@@ -42,33 +45,24 @@
 <script setup lang="ts">
 import DateUtils from '../utils/DateUtils'
 import type { DropdownMenuItem } from '@nuxt/ui'
+import type { PropType } from 'vue'
 
 const store = useProjectStore();
 const { query } = storeToRefs(store)
+const applyHightlight = useHightlight();
+const element = useTemplateRef('projectName')
 
 const confirm = useDeleteDialog()
 const toast = useToast()
 
-const props = defineProps<{ project: ProjectDTO }>()
+const props = defineProps({
+    project: {
+        required: true,
+        type: Object as PropType<ProjectDTO>
+    }
+})
 
 const favorited = ref(props.project.favorited);
-
-const projectName = computed(() => {
-    if (!query.value.search) {
-        return props.project.name;
-    }
-
-    const name = props.project.name!; // .toLowerCase();
-    const search = query.value.search; //.toLocaleLowerCase();
-    
-    const startHightlight = name.indexOf(search);
-    if (startHightlight > -1) {
-        const stringparts =  name.split(search);
-        const first = stringparts.shift();
-        return `${first}<span class="hightlight">${search}</span>${stringparts.join('')}`;
-    }
-    return props.project.name;
-})
 
 const image = computed(() => {
     return props.project.image ?? 'default-project-card-header.png'
@@ -83,12 +77,11 @@ const handleDelete = async () => {
 
     if (confirmed) {
         try {
-            $fetch('/api/project/' + props.project._id, {
+            await $fetch('/api/project/' + props.project._id, {
                 method: 'DELETE'
             })
-            store.fetchProjects();
+            await refreshNuxtData()
         } catch (err) {
-            console.log(err);
             toast.add({
                 title: 'Oops',
                 description: `Não foi possivel remover o projeto.`,
@@ -123,14 +116,16 @@ function favorite() {
         })
         favorited.value = !favorited.value;
     } catch (err) {
-
-        console.log(err);
         toast.add({
             title: 'Oops',
             description: `Não foi possivel mudar a situação de favorito este projeto.`,
         })
     }
 }
+
+onMounted(() => {
+    applyHightlight(element, query.value.search || '', props.project.name)
+})
 </script>
 
 

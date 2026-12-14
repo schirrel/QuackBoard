@@ -9,90 +9,79 @@
         </nav>
 
         <div class="new-project_form_wrapper border flex relative w-full rounded ">
-            <UForm :schema="schema" :state="state" class="new-project_form flex flex-col w-full m-auto space-y-4"
-                @submit="onSubmit">
-                <UFormField label="Nome do projeto" hint="(Obrigatório)" name="name" class="form-field">
-                    <UInput v-model="state.name" class="w-full" />
-                </UFormField>
-
-                <UFormField label="Cliente" hint="(Obrigatório)" class="w-full form-field" name="client">
-                    <UInput v-model="state.client" class="w-full" />
-                </UFormField>
-
-                <div class="grid grid-cols-2 gap-6 w-full">
-                    <UFormField class="w-full form-field" label="Data de Início" hint="(Obrigatório)" name="startDate">
-                        <DatePicker v-model="state.startDate" />
-                    </UFormField>
-                    <UFormField class="w-full form-field" label="Data Final" hint="(Obrigatório)" name="endDate">
-                        <DatePicker v-model="state.endDate" />
-                    </UFormField>
-                </div>
-                <UploadArea v-model="file" />
-                <UProgress animation="swing" v-if="loading" />
-                <RoundedButton size="xl" type="submit">
-                    Salvar Projeto
-                </RoundedButton>
-
-            </UForm>
+            <ProjectForm :project="project" @submit="onSubmit" />
         </div>
     </section>
 </template>
 
 <script setup lang="ts">
-import type * as z from 'zod'
-import type { FormSubmitEvent } from '@nuxt/ui'
-import { schema } from '@/schemas/new-project'
-import { useUser } from '@/composables/useUser'
-const { userId } = useUser();
+import type { FormSubmitEvent } from '@nuxt/ui';
+import type { ProjectStateForm, ProjectFormSchema } from '~/schemas/new-project';
 
-const loading = ref(false);
+type OnSubmitParams = { formEvent: FormSubmitEvent<ProjectFormSchema>, file?: File, project: ProjectStateForm };
 
-type Schema = z.output<typeof schema>
+const toast = useToast()
+const uploadLoadingModal = useUploadLoading();
+const globalLoading = useGlobalLoading();
 
-const state = reactive<Partial<Schema>>({
-    name: undefined,
-    client: undefined,
-    startDate: undefined,
-    endDate: undefined
-})
+const project = ref<CreateProjectDTO>({
+    name: '',
+    client: '',
+    startDate: '',
+    endDate: ''
+});
 
-const file = ref<string | Blob>("");
 
-async function uploadFiles(id: string) {
-    if (file.value) {
+async function uploadFiles(id: string, file?: File | Blob) {
+    if (file) {
+        uploadLoadingModal.open(project.value.name);
+        console.dir(file)
         const fd = new FormData();
-        fd.append('files', file.value);
+        fd.append('files', file);
         try {
             await $fetch(`/api/project/${id}`, { method: 'POST', body: fd });
         } catch (error) {
-            console.log('Error uploading files:', error);
+            console.warn('Error uploading files:', error);
+            toast.add({
+                title: 'Oops',
+                description: `Não foi possivel eviar a imagem deste projeto.`,
+                duration: 0
+            })
+        } finally {
+            uploadLoadingModal.close()
         }
     }
-
-    navigateTo(`/project/${id}`)
+    navigateTo(`/`)
 }
 
-async function onSubmit(event: FormSubmitEvent<Schema>) {
-    if (loading.value) {
+async function onSubmit(event: OnSubmitParams) {
+    if (globalLoading.isVisible.value) {
         return;
     }
-    loading.value = true;
-    try {
-        const finalBody = {
-            ...event.data
-        }
-        const response = await $fetch<ProjectDTO>('/api/project', {
-            method: 'POST',
-            body: finalBody,
-        });
-        uploadFiles(response._id);
-    } catch (err) {
-        // todo
-        console.log(err);
-    } finally {
-        loading.value = false;
+    globalLoading.open();
+    project.value = {
+        name: event.project.name,
+        client: event.project.client,
+        startDate: event.project.dateRange.start,
+        endDate: event.project.dateRange.end
     }
-
+    try {
+        
+        const response = await $fetch<Project>('/api/project', {
+            method: 'POST',
+            body: project.value,
+        });
+        uploadFiles(response._id as string, event.file);
+    } catch (error) {
+        console.warn('Error saving project:', error);
+        toast.add({
+            title: 'Oops',
+            description: `Não foi possivel salva xeste projeto.`,
+            duration: 0
+        })
+    } finally {
+        globalLoading.close();
+    }
 }
 </script>
 
