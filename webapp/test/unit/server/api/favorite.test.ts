@@ -21,7 +21,7 @@ describe('POST /api/favorite/:id', () => {
     vi.clearAllMocks()
   })
 
-  it('lança 404 quando o id está ausente', async () => {
+  it('dispara excepction 404 quando o id está ausente', async () => {
     getRouterParam.mockReturnValue(undefined)
 
     await expect(toggleFavoriteHandler(createEvent())).rejects.toMatchObject({
@@ -40,7 +40,7 @@ describe('POST /api/favorite/:id', () => {
     expect(FavoriteService.toggleFavorite).toHaveBeenCalledWith('u1', 'p1')
   })
 
-  it('retorna 500 quando o serviço lança um erro', async () => {
+  it('retorna 500 quando o serviço dispara um erro', async () => {
     getRouterParam.mockReturnValue('p1')
     vi.mocked(FavoriteService.toggleFavorite).mockImplementation(() => {
       throw new Error('falha ao favoritar')

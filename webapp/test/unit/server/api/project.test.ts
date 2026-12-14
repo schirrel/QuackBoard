@@ -140,7 +140,7 @@ describe('GET /api/project', () => {
 })
 
 describe('GET /api/project/:id', () => {
-  it('lança 404 quando o id está ausente', async () => {
+  it('dispara excepction 404 quando o id está ausente', async () => {
     getRouterParam.mockReturnValue(undefined)
 
     await expect(getProjectHandler(createEvent())).rejects.toMatchObject({ statusCode: 404 })
@@ -174,7 +174,7 @@ describe('GET /api/project/:id', () => {
     expect(result).toMatchObject({ statusCode: 404, message: 'Projeto não encontrado' })
   })
 
-  it('lança 404 quando o projeto não existe', async () => {
+  it('dispara excepction 404 quando o projeto não existe', async () => {
     getRouterParam.mockReturnValue('p1')
     vi.mocked(ProjectService.findById).mockResolvedValue(null)
 
@@ -186,14 +186,14 @@ describe('GET /api/project/:id', () => {
 })
 
 describe('PUT /api/project/:id', () => {
-  it('lança 404 quando o id está ausente', async () => {
+  it('dispara excepction 404 quando o id está ausente', async () => {
     getRouterParam.mockReturnValue(undefined)
 
     await expect(updateProjectHandler(createEvent())).rejects.toMatchObject({ statusCode: 404 })
     expect(readBody).not.toHaveBeenCalled()
   })
 
-  it('lança 422 quando o id da rota difere do corpo', async () => {
+  it('dispara excepction 422 quando o id da rota difere do corpo', async () => {
     getRouterParam.mockReturnValue('p1')
     readBody.mockResolvedValue({ _id: 'p2' })
 
@@ -240,7 +240,7 @@ describe('PUT /api/project/:id', () => {
 })
 
 describe('DELETE /api/project/:id', () => {
-  it('lança 404 quando o id está ausente', async () => {
+  it('dispara excepction 404 quando o id está ausente', async () => {
     getRouterParam.mockReturnValue(undefined)
 
     await expect(deleteProjectHandler(createEvent())).rejects.toMatchObject({ statusCode: 404 })
@@ -276,14 +276,14 @@ describe('DELETE /api/project/:id', () => {
 })
 
 describe('POST /api/project/:id/image', () => {
-  it('lança 404 quando o id está ausente', async () => {
+  it('dispara excepction 404 quando o id está ausente', async () => {
     getRouterParam.mockReturnValue(undefined)
 
     await expect(uploadImageHandler(createEvent())).rejects.toMatchObject({ statusCode: 404 })
     expect(readMultipartFormData).not.toHaveBeenCalled()
   })
 
-  it('lança 400 quando nenhum arquivo é enviado', async () => {
+  it('dispara excepction 400 quando nenhum arquivo é enviado', async () => {
     getRouterParam.mockReturnValue('p1')
     readMultipartFormData.mockResolvedValue(null)
 
@@ -307,7 +307,7 @@ describe('POST /api/project/:id/image', () => {
 })
 
 describe('DELETE /api/project/:id/image', () => {
-  it('lança 404 quando o id está ausente', async () => {
+  it('dispara excepction 404 quando o id está ausente', async () => {
     getRouterParam.mockReturnValue(undefined)
 
     await expect(removeImageHandler(createEvent())).rejects.toMatchObject({ statusCode: 404 })

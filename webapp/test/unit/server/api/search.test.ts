@@ -94,7 +94,7 @@ describe('GET /api/search/history', () => {
 })
 
 describe('DELETE /api/search/history/:id', () => {
-  it('lança 404 quando o id está ausente', async () => {
+  it('dispara excepction 404 quando o id está ausente', async () => {
     getRouterParam.mockReturnValue(undefined)
 
     await expect(deleteHistoryHandler(createEvent())).rejects.toMatchObject({

@@ -41,7 +41,7 @@ describe('BaseService', () => {
     expect(repository.findById).toHaveBeenCalledWith('p1')
   })
 
-  it('lança AuthorizationError ao buscar registro de outro usuário', async () => {
+  it('dispara excepction AuthorizationError ao buscar registro de outro usuário', async () => {
     repository.findByUserAndId.mockResolvedValue(null)
 
     await expect(service.findById('u2', 'p1')).rejects.toBeInstanceOf(AuthorizationError)
@@ -88,7 +88,7 @@ describe('BaseService', () => {
     expect(repository.delete).toHaveBeenCalledWith('p1')
   })
 
-  it('lança AuthorizationError ao deletar registro de outro usuário', async () => {
+  it('dispara excepction AuthorizationError ao deletar registro de outro usuário', async () => {
     repository.findByUserAndId.mockResolvedValue(null)
 
     await expect(service.delete('u2', 'p1')).rejects.toBeInstanceOf(AuthorizationError)
@@ -103,7 +103,7 @@ describe('BaseService', () => {
     expect(repository.create).toHaveBeenCalledWith({ name: 'Projeto' })
   })
 
-  it('checkPermission lança AuthorizationError quando o registro não existe', async () => {
+  it('checkPermission dispara excepction AuthorizationError quando o registro não existe', async () => {
     repository.findByUserAndId.mockResolvedValue(undefined)
 
     await expect(service.checkPermission('u1', 'p1')).rejects.toBeInstanceOf(AuthorizationError)

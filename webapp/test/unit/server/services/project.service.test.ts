@@ -83,7 +83,7 @@ describe('ProjectService', () => {
     expect(removeFile).toHaveBeenCalledWith('old.png')
   })
 
-  it('lança AuthorizationError ao atualizar projeto de outro usuário', async () => {
+  it('dispara excepction AuthorizationError ao atualizar projeto de outro usuário', async () => {
     repository.findByUserAndId.mockResolvedValue(null)
 
     await expect(ProjectService.update('u2', { _id: 'p1', image: 'x' })).rejects.toBeInstanceOf(
@@ -131,7 +131,7 @@ describe('ProjectService', () => {
     expect(removeFile).toHaveBeenCalledWith('old.png')
   })
 
-  it('lança AuthorizationError ao remover imagem de projeto de outro usuário', async () => {
+  it('dispara excepction AuthorizationError ao remover imagem de projeto de outro usuário', async () => {
     repository.findByUserAndId.mockResolvedValue(null)
 
     await expect(ProjectService.removeImage('u2', 'p1')).rejects.toBeInstanceOf(AuthorizationError)
