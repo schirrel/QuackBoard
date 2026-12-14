@@ -3,22 +3,34 @@
 Aplicação de gerenciamento de projetos.
 
 
+Decisões:
+
+- Sessão
+Optei por utilizar um identificador simples como sessao para possibilitar varias pessoas utilizarem em navegadores diferentes sem cruzamento de informacoes.
+
+- Dados e persistencia
+Para salvar as imagens, utilizei o blob storage do firebase, pois é facil e simples de utilizar, alem de gratuito. Para casos de produção o melhro é utilizar um aws storage com signed url, mas para simplificar utilizei esse por hora.
+Não adicionei cache nem otimização nas imagems para ganhar tempo em demais validações, mas aqui o correto seria ter um gerador de thumbmais
+O banco de dados utilizei o mongo, por ser de facil inicialização, não necessidade de creates e por ser muito rapido. Poderia ter utilizado o firebase tambem, o que eu costumo fazer, mas para algo mais robusto sinto que o mogno faz mais sentido.
+Optei por criar ele localmente com docker, mas para o deploy de preview vou utilizar o Atlas oficial da Mongo.
 
 
 
 
 
+- Datas
+Decidi usar string com apenas dia mes e ano para facilitar, ja que data sempre da um trabalho quando manipulada, mas em projetos de produção com validação mais complexa, usaria tempo com timestamp
 
+- Tecnologia principal
+Decidido por utilizar Nuxt pois o framework é fullstack e já traz toda uma configuração para api, alem de ter uma grande gama de módulos faceis de utilizar.
+Ele traz tudo de bom que o Vue tem e mais. Sem perder nada.
+Utilizei a sua UI oficial Nuxt UI, baseada em tailwind que possui muitos componentes e uma otima comunidade, alguams coisas eu optei por usar CSS, o que eu sou mais fã, mas com o tempo habil que tinha, e alguns percursos pessoais, decidi utilziar a biblioteca para nao prejudicar o desempenho.
+Criei alguns loaders animados, espero que gostem.
 
-## Stack
-- Nuxt - Roteamento de Páginas, modules embutidos e FullStack all in one
-- Nuxt UI - Utilização de biblioteca oficial de ui que se basea em tailwind para dar agilidade no projeto, juntamente com o uso de CSS exclusivo.
-
---------
-
-
-
-
+- Quanto a busca
+Eu tive duas interpretações e implementei as duas:
+** uma busca inicial apenas fazendo o hightlight do que tem em lista
+** uma busca texto onde busca direto no banco todos com aquele tesxto.
 
 --------
 
