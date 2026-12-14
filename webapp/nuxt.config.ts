@@ -31,6 +31,16 @@ export default defineNuxtConfig({
       htmlAttrs: {
         lang: "pt-BR",
       },
+      meta: [
+        { name: 'description', content: 'O gerenciador de projetos que vai levar sua produtividade aos céus' },
+      ],
+      link: [
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'apple-touch-icon',sizes:"180x180", type: 'image/x-icon', href: '/apple-touch-icon.png' },
+        { rel: 'icon', type: 'image/x-icon', sizes:"16x16", href: '/favicon-16x16.png' },
+        { rel: 'icon', type: 'image/x-icon', sizes:"32x32", href: '/favicon-32x32.png' },
+        { rel: 'manifest', href:"/site.webmanifest" },
+],
     },
   },
   vite: {
