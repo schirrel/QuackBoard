@@ -1,80 +1,3 @@
-<template>
-  <!-- <NuxtLink @click="handleClick" class="project-card__link" :to="`/project/${project._id}`"> -->
-  <article
-    class="project-card relative border border-muted hover:border-primary rounded-xl bg-white overflow-hidden"
-  >
-    <div class="project-card__header relative">
-      <div class="flex justify-end gap-2 absolute! right-0 bottom-0 z-10 p-4">
-        <UButton
-          variant="link"
-          data-testid="project-favorite"
-          :icon="
-            favorited
-              ? 'i-material-symbols-light-kid-star-sharp'
-              : 'i-material-symbols-light-kid-star-outline-sharp'
-          "
-          class="rounded-full cursor-pointer text-xl"
-          color="white"
-          :class="favorited ? 'text-warning' : 'text-white'"
-          @click="favorite"
-        />
-        <UDropdownMenu
-          class=""
-          data-testid="project-options-list"
-          size="xl"
-          arrow
-          :items="items"
-          :content="{
-            align: 'end',
-            side: 'bottom'
-          }"
-          :ui="{ content: 'project-card-actions w-48', arrow: 'fill-bg bg-red stroke-default' }"
-        >
-          <UButton
-            data-testid="project-options"
-            icon="i-lucide-ellipsis"
-            variant="solid"
-            class="rounded-full cursor-pointer bg-white text-primary hover:bg-white hover:text-primary active:bg-white active:text-primary"
-          />
-        </UDropdownMenu>
-      </div>
-      <NuxtImg
-        data-testid="project-img"
-        :preload="{ fetchPriority: 'high' }"
-        :src="image"
-        width="344"
-        height="232"
-        :alt="`Imagem do projeto ${project.name}`"
-        aria-hidden
-        class="project-image"
-      />
-    </div>
-
-    <div class="project-card__body p-6">
-      <TextHeading data-testid="project-name" class="project-card_title" level="3">
-        <span ref="projectName"> {{ project.name }} </span>
-      </TextHeading>
-
-      <span data-testid="project-client"
-        ><strong class="text-muted">Cliente:</strong> {{ project.client }}</span
-      >
-      <hr class="my-4 bg-muted" />
-      <div class="flex flex-col gap-5">
-        <span class="flex align-center gap-2" data-testid="project-startDate">
-          <UIcon class="size-6" name="i-ci-calendar-event" />{{
-            DateUtils.dateFormatter(project.startDate)
-          }}
-        </span>
-        <span class="flex align-center gap-2" data-testid="project-endDate">
-          <UIcon class="size-6" name="i-ci-calendar-check" />
-          {{ DateUtils.dateFormatter(project.endDate) }}
-        </span>
-      </div>
-    </div>
-  </article>
-  <!-- </NuxtLink> -->
-</template>
-
 <script setup lang="ts">
 import DateUtils from '../utils/DateUtils'
 import type { DropdownMenuItem } from '@nuxt/ui'
@@ -177,6 +100,83 @@ watch(
   }
 )
 </script>
+
+<template>
+  <!-- <NuxtLink @click="handleClick" class="project-card__link" :to="`/project/${project._id}`"> -->
+  <article
+    class="project-card relative border border-muted hover:border-primary rounded-xl bg-white overflow-hidden"
+  >
+    <div class="project-card__header relative">
+      <div class="flex justify-end gap-2 absolute! right-0 bottom-0 z-10 p-4">
+        <UButton
+          variant="link"
+          data-testid="project-favorite"
+          :icon="
+            favorited
+              ? 'i-material-symbols-light-kid-star-sharp'
+              : 'i-material-symbols-light-kid-star-outline-sharp'
+          "
+          class="rounded-full cursor-pointer text-xl"
+          color="white"
+          :class="favorited ? 'text-warning' : 'text-white'"
+          @click="favorite"
+        />
+        <UDropdownMenu
+          class=""
+          data-testid="project-options-list"
+          size="xl"
+          arrow
+          :items="items"
+          :content="{
+            align: 'end',
+            side: 'bottom'
+          }"
+          :ui="{ content: 'project-card-actions w-48', arrow: 'fill-bg bg-red stroke-default' }"
+        >
+          <UButton
+            data-testid="project-options"
+            icon="i-lucide-ellipsis"
+            variant="solid"
+            class="rounded-full cursor-pointer bg-white text-primary hover:bg-white hover:text-primary active:bg-white active:text-primary"
+          />
+        </UDropdownMenu>
+      </div>
+      <NuxtImg
+        data-testid="project-img"
+        :preload="{ fetchPriority: 'high' }"
+        :src="image"
+        width="344"
+        height="232"
+        :alt="`Imagem do projeto ${project.name}`"
+        aria-hidden
+        class="project-image"
+      />
+    </div>
+
+    <div class="project-card__body p-6">
+      <TextHeading data-testid="project-name" class="project-card_title" level="3">
+        <span ref="projectName"> {{ project.name }} </span>
+      </TextHeading>
+
+      <span data-testid="project-client"
+        ><strong class="text-muted">Cliente:</strong> {{ project.client }}</span
+      >
+      <hr class="my-4 bg-muted" />
+      <div class="flex flex-col gap-5">
+        <span class="flex align-center gap-2" data-testid="project-startDate">
+          <UIcon class="size-6" name="i-ci-calendar-event" />{{
+            DateUtils.dateFormatter(project.startDate)
+          }}
+        </span>
+        <span class="flex align-center gap-2" data-testid="project-endDate">
+          <UIcon class="size-6" name="i-ci-calendar-check" />
+          {{ DateUtils.dateFormatter(project.endDate) }}
+        </span>
+      </div>
+    </div>
+  </article>
+  <!-- </NuxtLink> -->
+</template>
 
 <style scoped>
 .project-image {

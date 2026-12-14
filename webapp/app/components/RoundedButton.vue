@@ -1,22 +1,3 @@
-<template>
-  <UButton
-    :label="label"
-    :disabled="disabled"
-    :leading-icon="leftIcon"
-    :trailing-icon="rightIcon"
-    :variant="variant"
-    :size="size"
-    :type="type"
-    class="rounded-full cursor-pointer flex algin-center justify-center items-center"
-    :class="customClass"
-    :to="link"
-    :color="color"
-    @click="emits('click')"
-  >
-    <slot name="default" />
-  </UButton>
-</template>
-
 <script setup lang="ts">
 const emits = defineEmits(['click'])
 const slots = useSlots()
@@ -112,6 +93,25 @@ const customClass = computed(() => {
   return cssClass
 })
 </script>
+
+<template>
+  <UButton
+    :label="label"
+    :disabled="disabled"
+    :leading-icon="leftIcon"
+    :trailing-icon="rightIcon"
+    :variant="variant"
+    :size="size"
+    :type="type"
+    class="rounded-full cursor-pointer flex algin-center justify-center items-center"
+    :class="customClass"
+    :to="link"
+    :color="color"
+    @click="emits('click')"
+  >
+    <slot name="default" />
+  </UButton>
+</template>
 
 <style scoped>
 .button-base {

@@ -1,23 +1,3 @@
-<template>
-  <section class="w-full">
-    <nav class="flex flex-col relative w-full my-4 py-4">
-      <UButton
-        icon="i-lucide-arrow-left"
-        class="p-0 mb-2 text-purple-900"
-        variant="link"
-        size="sm"
-        @click="navigateTo('/')"
-        >Voltar</UButton
-      >
-      <TextHeading v-if="project" level="2">Projeto {{ project.name }}</TextHeading>
-    </nav>
-
-    <div class="new-project_form_wrapper border flex relative w-full rounded">
-      <ProjectForm :project="project" @submit="onSubmit" @remove-image="removeImage" />
-    </div>
-  </section>
-</template>
-
 <script setup lang="ts">
 import type { FormSubmitEvent } from '@nuxt/ui'
 import type { ProjectStateForm, ProjectFormSchema } from '~/schemas/new-project'
@@ -117,6 +97,25 @@ async function onSubmit(event: OnSubmitParams) {
 }
 </script>
 
+<template>
+  <section class="w-full">
+    <nav class="flex flex-col relative w-full my-4 py-4">
+      <UButton
+        icon="i-lucide-arrow-left"
+        class="p-0 mb-2 text-purple-900"
+        variant="link"
+        size="sm"
+        @click="navigateTo('/')"
+        >Voltar</UButton
+      >
+      <TextHeading v-if="project" level="2">Projeto {{ project.name }}</TextHeading>
+    </nav>
+
+    <div class="new-project_form_wrapper border flex relative w-full rounded">
+      <ProjectForm :project="project" @submit="onSubmit" @remove-image="removeImage" />
+    </div>
+  </section>
+</template>
 <style>
 .new-project_form {
   gap: 32px;

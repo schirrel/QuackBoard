@@ -39,7 +39,6 @@ function handleSelectDate() {
           aria-label="Select a date"
           class="px-0"
         />
-
         <template #content>
           <UCalendar v-model="model" class="p-2" @update:model-value="handleSelectDate()" />
         </template>

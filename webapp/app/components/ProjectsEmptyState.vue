@@ -1,3 +1,7 @@
+<script setup lang="ts">
+const emits = defineEmits(['click'])
+</script>
+
 <template>
   <section class="h-full w-full">
     <EmptyState
@@ -8,7 +12,3 @@
     />
   </section>
 </template>
-
-<script setup lang="ts">
-const emits = defineEmits(['click'])
-</script>

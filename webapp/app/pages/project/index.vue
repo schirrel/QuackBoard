@@ -1,19 +1,3 @@
-<template>
-  <section class="w-full">
-    <nav class="flex flex-col relative w-full my-4 py-4">
-      <ULink raw to="/" class="p-0 mb-2 text-purple-900 text-xs">
-        <UIcon name="i-lucide-arrow-left" />
-        Voltar
-      </ULink>
-      <TextHeading level="2">Novo projeto</TextHeading>
-    </nav>
-
-    <div class="new-project_form_wrapper border flex relative w-full rounded">
-      <ProjectForm :project="project" @submit="onSubmit" />
-    </div>
-  </section>
-</template>
-
 <script setup lang="ts">
 import type { FormSubmitEvent } from '@nuxt/ui'
 import type { ProjectStateForm, ProjectFormSchema } from '~/schemas/new-project'
@@ -86,6 +70,22 @@ async function onSubmit(event: OnSubmitParams) {
   }
 }
 </script>
+
+<template>
+  <section class="w-full">
+    <nav class="flex flex-col relative w-full my-4 py-4">
+      <ULink raw to="/" class="p-0 mb-2 text-purple-900 text-xs">
+        <UIcon name="i-lucide-arrow-left" />
+        Voltar
+      </ULink>
+      <TextHeading level="2">Novo projeto</TextHeading>
+    </nav>
+
+    <div class="new-project_form_wrapper border flex relative w-full rounded">
+      <ProjectForm :project="project" @submit="onSubmit" />
+    </div>
+  </section>
+</template>
 
 <style>
 .new-project_form {

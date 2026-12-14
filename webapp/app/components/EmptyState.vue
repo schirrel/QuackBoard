@@ -1,3 +1,13 @@
+<script setup lang="ts">
+const props = defineProps<{
+  title: string
+  description: string
+  action?: string
+}>()
+
+const emits = defineEmits(['click'])
+</script>
+
 <template>
   <section class="empty-state h-full bg-white">
     <TextHeading data-testid="empty-state-title" class="empty-state_title" level="2">{{
@@ -15,16 +25,6 @@
     />
   </section>
 </template>
-
-<script setup lang="ts">
-const props = defineProps<{
-  title: string
-  description: string
-  action?: string
-}>()
-
-const emits = defineEmits(['click'])
-</script>
 
 <style scoped>
 .empty-state {

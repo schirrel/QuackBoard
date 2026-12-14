@@ -1,12 +1,12 @@
+<script setup lang="ts">
+defineProps<{ level: number | string }>()
+</script>
+
 <template>
   <h2 class="text-purple-900" :class="`heading-${level}`">
     <slot />
   </h2>
 </template>
-
-<script setup lang="ts">
-defineProps<{ level: number | string }>()
-</script>
 
 <style scoped>
 .heading-2 {

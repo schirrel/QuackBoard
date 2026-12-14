@@ -1,23 +1,3 @@
-<template>
-  <main>
-    <header
-      class="search-header z-10 w-full shadow bg-white m-0 px-4 py-1 border border-purple-900 rounded-lg min-h-10 gap-4 rounded-none h-[80px] text-lg flex align-center items-center"
-    >
-      <UIcon color="primary" name="i-lucide-search" class="p-3 size-4" />
-      <UInput
-        v-model="localSearch"
-        size="lg"
-        variant="none"
-        placeholder="Digite o nome do projeto..."
-        class="w-full"
-        @keydown.enter="search"
-      />
-    </header>
-    <div class="main_container search-container">
-      <slot />
-    </div>
-  </main>
-</template>
 <script setup lang="ts">
 const route = useRoute()
 const store = useProjectStore()
@@ -45,6 +25,27 @@ onBeforeUnmount(() => {
   query.value.search = ''
 })
 </script>
+
+<template>
+  <main>
+    <header
+      class="search-header z-10 w-full shadow bg-white m-0 px-4 py-1 border border-purple-900 rounded-lg min-h-10 gap-4 rounded-none h-[80px] text-lg flex align-center items-center"
+    >
+      <UIcon color="primary" name="i-lucide-search" class="p-3 size-4" />
+      <UInput
+        v-model="localSearch"
+        size="lg"
+        variant="none"
+        placeholder="Digite o nome do projeto..."
+        class="w-full"
+        @keydown.enter="search"
+      />
+    </header>
+    <div class="main_container search-container">
+      <slot />
+    </div>
+  </main>
+</template>
 
 <style scoped>
 .search-header {

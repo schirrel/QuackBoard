@@ -6,7 +6,7 @@ export interface DeleteDialogOptions {
   callout?: string
 }
 
-export const useDeleteDialog = () => {
+export function useDeleteDialog() {
   const overlay = useOverlay()
 
   return (options: DeleteDialogOptions): Promise<boolean> => {

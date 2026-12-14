@@ -1,60 +1,3 @@
-<template>
-  <section
-    ref="searchbar"
-    class="site-search z-10"
-    :class="{
-      'w-full shadow bg-white fixed! top-0 left-0 m-0 px-4 py-1 border border-purple-900 rounded-lg gap-4':
-        searchboxOpen,
-      'w-auto': !searchboxOpen
-    }"
-  >
-    <form class="flex q-auto min-h-[70px]" @submit.prevent="onSubmit">
-      <UButton
-        :color="searchboxOpen ? 'primary' : 'white'"
-        icon="i-lucide-search"
-        class="p-1"
-        variant="link"
-        size="sm"
-        @click="buttonClicked"
-      />
-      <UInput
-        v-if="searchboxOpen"
-        ref="inputSearch"
-        v-model="localSearch"
-        size="lg"
-        variant="none"
-        placeholder="Digite o nome do projeto..."
-        class="w-full"
-        @input="(evt) => handleInput(evt.target.value)"
-      />
-    </form>
-    <div v-if="searchboxOpen && historyResults.length" class="w-full text-purple-900">
-      <ol>
-        <li
-          v-for="search in historyResults"
-          :key="search._id as string"
-          class="search-result__item cursor-pointer text-muted h-10 items-center w-full align-center content-center hover:bg-neutral-100"
-          @click="redoSearch(search.query)"
-        >
-          <UIcon
-            class="size-6 cursor-pointer text-primary"
-            variant="ghost"
-            name="i-material-symbols-light-history"
-          />
-          <span>{{ search.query }} </span>
-          <UButton
-            size="lg"
-            variant="ghost"
-            icon="i-material-symbols-light-close-rounded"
-            class="px-2 cursor-pointer hover:bg-primary-500 hover:text-white"
-            @click.stop.prevent="() => deleteHistory(search._id as string)"
-          />
-        </li>
-      </ol>
-    </div>
-  </section>
-</template>
-
 <script setup lang="ts">
 import { onClickOutside, useDebounceFn } from '@vueuse/core'
 import { useTemplateRef } from 'vue'
@@ -158,6 +101,63 @@ watch(searchTerm, () => {
 
 onClickOutside(target, closeSearchbar)
 </script>
+
+<template>
+  <section
+    ref="searchbar"
+    class="site-search z-10"
+    :class="{
+      'w-full shadow bg-white fixed! top-0 left-0 m-0 px-4 py-1 border border-purple-900 rounded-lg gap-4':
+        searchboxOpen,
+      'w-auto': !searchboxOpen
+    }"
+  >
+    <form class="flex q-auto min-h-[70px]" @submit.prevent="onSubmit">
+      <UButton
+        :color="searchboxOpen ? 'primary' : 'white'"
+        icon="i-lucide-search"
+        class="p-1"
+        variant="link"
+        size="sm"
+        @click="buttonClicked"
+      />
+      <UInput
+        v-if="searchboxOpen"
+        ref="inputSearch"
+        v-model="localSearch"
+        size="lg"
+        variant="none"
+        placeholder="Digite o nome do projeto..."
+        class="w-full"
+        @input="(evt) => handleInput(evt.target.value)"
+      />
+    </form>
+    <div v-if="searchboxOpen && historyResults.length" class="w-full text-purple-900">
+      <ol>
+        <li
+          v-for="search in historyResults"
+          :key="search._id as string"
+          class="search-result__item cursor-pointer text-muted h-10 items-center w-full align-center content-center hover:bg-neutral-100"
+          @click="redoSearch(search.query)"
+        >
+          <UIcon
+            class="size-6 cursor-pointer text-primary"
+            variant="ghost"
+            name="i-material-symbols-light-history"
+          />
+          <span>{{ search.query }} </span>
+          <UButton
+            size="lg"
+            variant="ghost"
+            icon="i-material-symbols-light-close-rounded"
+            class="px-2 cursor-pointer hover:bg-primary-500 hover:text-white"
+            @click.stop.prevent="() => deleteHistory(search._id as string)"
+          />
+        </li>
+      </ol>
+    </div>
+  </section>
+</template>
 
 <style>
 .site-search {

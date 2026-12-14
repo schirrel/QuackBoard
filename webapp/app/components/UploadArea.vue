@@ -1,3 +1,16 @@
+<script setup lang="ts">
+const model = defineModel<File>()
+const preview = ref<string | undefined>()
+function onUpdateFiles(file: File) {
+  if (!(file instanceof File)) return file
+  preview.value = URL.createObjectURL(file)
+}
+function removeImage() {
+  preview.value = undefined
+  model.value = undefined
+}
+</script>
+
 <template>
   <UFileUpload
     v-model="model"
@@ -29,16 +42,3 @@
     </template>
   </UFileUpload>
 </template>
-
-<script setup lang="ts">
-const model = defineModel<File>()
-const preview = ref<string | undefined>()
-function onUpdateFiles(file: File) {
-  if (!(file instanceof File)) return file
-  preview.value = URL.createObjectURL(file)
-}
-function removeImage() {
-  preview.value = undefined
-  model.value = undefined
-}
-</script>

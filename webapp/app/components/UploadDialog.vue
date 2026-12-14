@@ -1,3 +1,9 @@
+<script setup lang="ts">
+defineProps<{
+  name: string
+}>()
+</script>
+
 <template>
   <UModal
     :dismissible="false"
@@ -48,11 +54,6 @@
   </UModal>
 </template>
 
-<script setup lang="ts">
-defineProps<{
-  name: string
-}>()
-</script>
 <style>
 svg#uploader {
   width: 50%;

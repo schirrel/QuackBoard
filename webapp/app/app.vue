@@ -4,6 +4,7 @@ import { useUser } from '@/composables/useUser'
 const { initialize } = useUser()
 initialize()
 </script>
+
 <template>
   <UApp :locale="pt_br">
     <NuxtLayout>

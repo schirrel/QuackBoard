@@ -1,3 +1,51 @@
+<script setup lang="ts">
+import type * as z from 'zod'
+import { ProjectZodSchema } from '../schemas/new-project'
+import type { FormSubmitEvent } from '@nuxt/ui'
+
+const emit = defineEmits(['submit', 'removeImage'])
+
+const props = defineProps({
+  project: {
+    type: Object,
+    default() {
+      return {}
+    }
+  }
+})
+const project = ref(props.project)
+type Schema = z.output<typeof ProjectZodSchema>
+
+const state = reactive<Partial<Schema>>({
+  name: project.value.name,
+  client: project.value.client,
+  dateRange: {
+    start: project.value.startDate?.slice(0, 10),
+    end: project.value.endDate?.slice(0, 10)
+  }
+})
+
+const file = ref(null)
+
+async function removeImage() {
+  if (!project.value) {
+    return
+  }
+  if (project.value._id) {
+    emit('removeImage')
+  }
+  project.value.image = undefined
+}
+
+async function onSubmit(event: FormSubmitEvent<Schema>) {
+  emit('submit', {
+    formEvent: event,
+    file: file.value,
+    project: { ...state, image: project.value.image }
+  })
+}
+</script>
+
 <template>
   <UForm
     :schema="ProjectZodSchema"
@@ -52,54 +100,6 @@
     <RoundedButton size="xl" type="submit"> Salvar Projeto </RoundedButton>
   </UForm>
 </template>
-
-<script setup lang="ts">
-import type * as z from 'zod'
-import { ProjectZodSchema } from '../schemas/new-project'
-import type { FormSubmitEvent } from '@nuxt/ui'
-
-const emit = defineEmits(['submit', 'removeImage'])
-
-const props = defineProps({
-  project: {
-    type: Object,
-    default() {
-      return {}
-    }
-  }
-})
-const project = ref(props.project)
-type Schema = z.output<typeof ProjectZodSchema>
-
-const state = reactive<Partial<Schema>>({
-  name: project.value.name,
-  client: project.value.client,
-  dateRange: {
-    start: project.value.startDate?.slice(0, 10),
-    end: project.value.endDate?.slice(0, 10)
-  }
-})
-
-const file = ref(null)
-
-async function removeImage() {
-  if (!project.value) {
-    return
-  }
-  if (project.value._id) {
-    emit('removeImage')
-  }
-  project.value.image = undefined
-}
-
-async function onSubmit(event: FormSubmitEvent<Schema>) {
-  emit('submit', {
-    formEvent: event,
-    file: file.value,
-    project: { ...state, image: project.value.image }
-  })
-}
-</script>
 
 <style>
 .new-project_form {

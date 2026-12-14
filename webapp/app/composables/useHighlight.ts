@@ -1,4 +1,4 @@
-export const useHighlight = () => {
+export function useHighlight() {
   const legacyHighlightFallback = {
     apply(el: ShallowRef, search: string, text: string) {
       if (!search) {
