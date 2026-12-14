@@ -12,7 +12,7 @@ const target = useTemplateRef('searchbar')
 const inputSearch = useTemplateRef('inputSearch')
 
 const localSearch = ref((route.query.termo as string) ?? '')
-const searchboxOpen = ref(route.path === '/busca' && !!route.query.termo)
+const searchboxOpen = ref(false)
 const historyResults = ref<SearchHistory[]>([])
 
 const searchTerm = computed(() => query.value.search)
@@ -114,6 +114,7 @@ onClickOutside(target, closeSearchbar)
   >
     <form class="flex q-auto min-h-[70px]" @submit.prevent="onSubmit">
       <UButton
+        data-testid="button-search"
         :color="searchboxOpen ? 'primary' : 'white'"
         icon="i-lucide-search"
         class="p-1"
@@ -122,6 +123,7 @@ onClickOutside(target, closeSearchbar)
         @click="buttonClicked"
       />
       <UInput
+        data-testid="input-search"
         v-if="searchboxOpen"
         ref="inputSearch"
         v-model="localSearch"
