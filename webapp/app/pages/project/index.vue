@@ -62,7 +62,7 @@ async function onSubmit(event: OnSubmitParams) {
     console.warn('Error saving project:', error)
     toast.add({
       title: 'Oops',
-      description: `Não foi possivel salva xeste projeto.`,
+      description: `Não foi possivel salva este projeto.`,
       duration: 0
     })
   } finally {

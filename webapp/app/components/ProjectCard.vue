@@ -111,16 +111,21 @@ watch(
         <UButton
           variant="link"
           data-testid="project-favorite"
-          :icon="
-            favorited
-              ? 'i-material-symbols-light-kid-star-sharp'
-              : 'i-material-symbols-light-kid-star-outline-sharp'
-          "
-          class="rounded-full cursor-pointer text-xl"
+          class="rounded-full cursor-pointer text-xl icon-shadow"
           color="white"
           :class="favorited ? 'text-warning' : 'text-white'"
           @click="favorite"
-        />
+        >
+          <UIcon
+            class="cursor-pointer size-5.5"
+            :class="favorited ? 'text-warning' : 'text-white'"
+            :name="
+              favorited
+                ? 'i-material-symbols-light-kid-star-sharp'
+                : 'i-material-symbols-light-kid-star-outline-sharp'
+            "
+          />
+        </UButton>
         <UDropdownMenu
           class=""
           data-testid="project-options-list"
@@ -137,7 +142,7 @@ watch(
             data-testid="project-options"
             icon="i-lucide-ellipsis"
             variant="solid"
-            class="rounded-full cursor-pointer bg-white text-primary hover:bg-white hover:text-primary active:bg-white active:text-primary"
+            class="project-card-options rounded-full cursor-pointer bg-white text-primary hover:bg-white hover:text-primary active:bg-white active:text-primary"
           />
         </UDropdownMenu>
       </div>
@@ -194,5 +199,12 @@ watch(
 
 .project-card__body {
   margin-top: 25px;
+}
+.project-card-options {
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+}
+.icon-shadow {
+  display: inline-flex;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
 }
 </style>
