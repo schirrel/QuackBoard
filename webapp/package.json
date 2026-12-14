@@ -23,6 +23,7 @@
     "@iconify-json/material-symbols-light": "^1.2.103",
     "@iconify-json/uil": "^1.2.3",
     "@internationalized/date": "^3.12.4",
+    "@netlify/nuxt": "^1.0.1",
     "@nuxt/a11y": "^1.0.0-alpha.1",
     "@nuxt/eslint": "^1.17.0",
     "@nuxt/fonts": "^1.2.2",

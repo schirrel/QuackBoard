@@ -12,6 +12,7 @@ export default defineNuxtConfig({
     "@pinia/nuxt",
     '@vueuse/nuxt',
     "nuxt-mongoose",
+    "@netlify/nuxt",
   ],
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
