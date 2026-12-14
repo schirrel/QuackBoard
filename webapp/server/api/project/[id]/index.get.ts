@@ -15,7 +15,7 @@ try {
   }
 
   return createError({  status: 404,
-      message: "Projeto não encontrado",});
+      message: "Projeto não encontrado"});
 }
 
 if (!project) {

@@ -101,7 +101,10 @@ function redoSearch(query: string) {
     localSearch.value = query;
     onSubmit()
 }
-
+/**
+ * Esse método apenas faz o hightlight da busca nos resultados locais
+ * Uma busca baseada em texto é implementada quando o usuario aperta enter
+ */
 const handleInput = useDebounceFn(async (text: string) => {
     if (!text.trim() || text.length < 3) {
         return

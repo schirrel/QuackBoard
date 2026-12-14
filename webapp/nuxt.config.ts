@@ -4,6 +4,7 @@ export default defineNuxtConfig({
   css: ["~/assets/css/reset.css", "~/assets/css/main.css"],
   modules: [
     "@nuxt/a11y",
+    "@nuxt/fonts",
     "@nuxt/eslint",
     "@nuxt/hints",
     "@nuxt/image",
