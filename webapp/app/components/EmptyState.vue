@@ -1,8 +1,8 @@
 <template>
     <section class="empty-state h-full bg-white">
-        <TextHeading class="empty-state_title" level="2">{{props.title}}</TextHeading>
-        <span class="text-gray-900">{{props.description}}</span>
-        <RoundedButton v-if="props.action" class="empty-state_action" size="lg" :label="props.action" left-icon="i-lucide-circle-plus"  @click="emits('click')" />
+        <TextHeading data-testid="empty-state-title" class="empty-state_title" level="2">{{props.title}}</TextHeading>
+        <span data-testid="empty-state-description" class="text-gray-900">{{props.description}}</span>
+        <RoundedButton v-if="props.action" data-testid="empty-state-action" class="empty-state_action" size="lg" :label="props.action" left-icon="i-lucide-circle-plus"  @click="emits('click')" />
     </section>
 </template>
 

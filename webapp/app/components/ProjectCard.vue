@@ -4,35 +4,39 @@
         <div class="project-card__header relative">
             <div class="flex justify-end gap-2 absolute! right-0 bottom-0 z-10  p-4">
                 <UButton
-variant="link"
+                    variant="link"
+                    data-testid="project-favorite"
                     :icon="favorited ? 'i-material-symbols-light-kid-star-sharp' : 'i-material-symbols-light-kid-star-outline-sharp'"
                     class="rounded-full cursor-pointer text-xl" color="white"
                     :class="favorited ? 'text-warning' : 'text-white'" @click="favorite" />
                 <UDropdownMenu
-size="xl" arrow :items="items" :content="{
+                    class=""
+                    data-testid="project-options-list"
+                    size="xl" arrow :items="items" :content="{
                     align: 'end',
                     side: 'bottom'
-                }" :ui="{ content: 'w-48', arrow: 'fill-bg bg-red stroke-default' }">
+                }" :ui="{ content: 'project-card-actions w-48', arrow: 'fill-bg bg-red stroke-default' }">
                     <UButton
-icon="i-lucide-ellipsis" variant="solid"
+                        data-testid="project-options"
+                        icon="i-lucide-ellipsis" variant="solid"
                         class="rounded-full cursor-pointer bg-white text-primary hover:bg-white hover:text-primary active:bg-white active:text-primary" />
                 </UDropdownMenu>
             </div>
-            <NuxtImg   :preload="{ fetchPriority: 'high' }" :src="image" width="344" height="232" :alt="`Imagem do projeto ${project.name}`" aria-hidden class="project-image"/>
+            <NuxtImg data-testid="project-img" :preload="{ fetchPriority: 'high' }" :src="image" width="344" height="232" :alt="`Imagem do projeto ${project.name}`" aria-hidden class="project-image"/>
         </div>
 
         <div class="project-card__body p-6">
-            <TextHeading class="project-card_title" level="3">
+            <TextHeading data-testid="project-name" class="project-card_title" level="3">
                 <span ref="projectName"> {{ project.name }} </span>
             </TextHeading>
 
-            <span><strong class="text-muted">Cliente:</strong> {{ project.client }}</span>
+            <span data-testid="project-client"><strong class="text-muted">Cliente:</strong> {{ project.client }}</span>
             <hr class="my-4 bg-muted">
             <div class="flex flex-col gap-5">
-                <span class="flex align-center  gap-2">
+                <span class="flex align-center gap-2" data-testid="project-startDate">
                     <UIcon class="size-6" name="i-ci-calendar-event" />{{ DateUtils.dateFormatter(project.startDate) }}
                 </span>
-                <span class="flex align-center  gap-2">
+                <span class="flex align-center gap-2" data-testid="project-endDate">
                     <UIcon class="size-6" name="i-ci-calendar-check" /> {{ DateUtils.dateFormatter(project.endDate) }}
                 </span>
             </div>
@@ -70,7 +74,26 @@ const image = computed(() => {
     return props.project.image || 'default-project-card-header.png'
 })
 
-const handleDelete = async () => {
+const items = ref<DropdownMenuItem[][]>([
+    [{
+        label: 'Editar',
+        icon: 'i-lucide-edit',
+        color: 'primary',
+        onSelect() {
+           handleEdit()
+        }
+    }],
+    [{
+        label: 'Remover',
+        icon: 'i-ic-baseline-delete-outline',
+        color: 'primary',
+        onSelect() {
+            handleDelete();
+        }
+    }]
+])
+
+async function handleDelete() {
     const confirmed = await confirm({
         title: 'Remover projeto',
         description: 'Essa ação removerá definitivamente o projeto:',
@@ -91,25 +114,9 @@ const handleDelete = async () => {
         }
     }
 }
-
-const items = ref<DropdownMenuItem[][]>([
-    [{
-        label: 'Editar',
-        icon: 'i-lucide-edit',
-        color: 'primary',
-        onSelect() {
-           navigateTo(`/project/${props.project._id}`)
-        }
-    }],
-    [{
-        label: 'Remover',
-        icon: 'i-ic-baseline-delete-outline',
-        color: 'primary',
-        onSelect() {
-            handleDelete();
-        }
-    }]
-])
+function handleEdit () {
+    navigateTo(`/project/${props.project._id}`)
+}
 
 async function favorite() {
     try {
