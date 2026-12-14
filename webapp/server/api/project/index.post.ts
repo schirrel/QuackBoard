@@ -1,4 +1,4 @@
-import { ProjectService } from '../../services/project.service';
+import { ProjectService } from '#server/services/project.service';
 
 export default defineEventHandler(async (event) => {
   const body = await readBody(event);

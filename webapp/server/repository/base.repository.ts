@@ -19,7 +19,7 @@ export class BaseRepository<ID, T extends BaseModel> {
     async update(id: ID, data: Partial<T>) {
         delete data._id;
         try {
-        return await ProjectSchema.updateOne(
+        return await this.schema.updateOne(
             { _id: id },
             { $set: { ...data } }
         )
@@ -30,7 +30,7 @@ export class BaseRepository<ID, T extends BaseModel> {
     async delete(id: ID) {
         return this.schema.deleteOne({ _id: id});
     }
-    async findByUserAndId(userId: string, id: ID) {
+    async findByUserAndId(userId: string, id: ModelId | ID) {
         return this.schema.find({ userId, _id: id});
     }
 }

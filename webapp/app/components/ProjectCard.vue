@@ -49,7 +49,7 @@ import type { PropType } from 'vue'
 
 const store = useProjectStore();
 const { query } = storeToRefs(store)
-const applyHightlight = useHightlight();
+const Hightlight = useHighlight();
 const element = useTemplateRef('projectName')
 
 const confirm = useDeleteDialog()
@@ -58,14 +58,14 @@ const toast = useToast()
 const props = defineProps({
     project: {
         required: true,
-        type: Object as PropType<ProjectDTO>
+        type: Object as PropType<ProjectAggregation>
     }
 })
 
 const favorited = ref(props.project.favorited);
 
 const image = computed(() => {
-    return props.project.image ?? 'default-project-card-header.png'
+    return props.project.image || 'default-project-card-header.png'
 })
 
 const handleDelete = async () => {
@@ -77,11 +77,11 @@ const handleDelete = async () => {
 
     if (confirmed) {
         try {
-            await $fetch('/api/project/' + props.project._id, {
+            await $fetch(`/api/project/${props.project._id}`, {
                 method: 'DELETE'
             })
             await refreshNuxtData()
-        } catch (err) {
+        } catch {
             toast.add({
                 title: 'Oops',
                 description: `Não foi possivel remover o projeto.`,
@@ -115,6 +115,7 @@ function favorite() {
             method: 'POST'
         })
         favorited.value = !favorited.value;
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (err) {
         toast.add({
             title: 'Oops',
@@ -123,8 +124,11 @@ function favorite() {
     }
 }
 
-onMounted(() => {
-    applyHightlight(element, query.value.search || '', props.project.name)
+watch(() => query.value.search, () => {
+    Hightlight.apply(element, query.value.search || '', props.project.name)
+},
+{
+    immediate: true
 })
 </script>
 

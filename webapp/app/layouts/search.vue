@@ -4,8 +4,7 @@
             <UIcon color="primary" name="i-lucide-search" class="p-3 size-4" />
             <UInput 
                 v-model="localSearch" size="lg" variant="none"
-                placeholder="Digite o nome do projeto..." class="w-full"
-                @input="handleInput"
+                placeholder="Digite o nome do projeto..." class="w-full"              
                 @keydown.enter="search" />
         </header>
         <div class="main_container search-container">
@@ -13,7 +12,7 @@
         </div>
     </main>
 </template>
-<script setup lang="ts">import { useDebounceFn } from '@vueuse/core'
+<script setup lang="ts">
 
 const route = useRoute()
 const store = useProjectStore();
@@ -35,14 +34,6 @@ function search() {
     saveHistory();
     navigateTo(`/busca?termo=${localSearch.value}`);
 }
-
-const handleInput = useDebounceFn(async (text: string) => {
-  if (!text.trim() || text.length < 4) {
-    return
-  }
-  if (text.length )
- query.value.search  = localSearch.value;
-}, 300, { maxWait: 1000 })
 
 onBeforeUnmount(() => {
     query.value.search  = "";

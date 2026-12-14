@@ -1,7 +1,9 @@
 import type { ObjectId } from "mongoose";
 
+export type ModelId = ObjectId | string;
+
 export interface BaseModel {
-  _id: ObjectId | string;
+  _id: ModelId;
   userId: string;
 }
 export interface Project extends BaseModel {
@@ -20,7 +22,7 @@ export interface Favorite extends BaseModel {
   projectId: string
 }
 export interface ProjectAggregation {
-  _id: ObjectId | string;
+  _id: ModelId;
   userId: string;
   name: string;
   client: string;

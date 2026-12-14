@@ -1,4 +1,4 @@
-import { ProjectService } from "../../services/project.service";
+import { ProjectService } from '#server/services/project.service';
 
 export default defineEventHandler(async (event) => {
   const id = getRouterParam(event, "id");
@@ -7,5 +7,5 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404, statusMessage: 'Projeto não encontrado'  });
   }
 
-  await ProjectService.delete(id);
+  await ProjectService.delete(event.context.user, id);
 });

@@ -2,13 +2,13 @@
 @import "@nuxt/ui";
 
 :root {
-  --font-sans: 'Encode Sans Expanded', system-ui, sans-serif;
+  --font-sans: "Encode Sans Expanded", system-ui, sans-serif;
   --color-purple-200: #a99fe1;
   --color-purple-300: #8678d6;
   --color-purple-400: #695ccd;
   --color-purple-500: #695ccd;
   --color-purple-600: #4a42c4;
-  --color-purple-900: #1F1283;  
+  --color-purple-900: #1f1283;
 
   --color-orange-200: #ffc267;
   --color-orange-300: #fda925;
@@ -16,70 +16,81 @@
   --color-orange-500: #f98600;
   --color-orange-600: #f67900;
 
-  --ui-white: #ffffff;  
-  --ui-color-white: #ffffff;  
-  --color-white-100: #ffffff;  
-  --color-white-200: #ffffff;  
-  --color-white-300: #ffffff;  
-  --color-white-400: #ffffff;  
-  --color-white-500: #ffffff;  
-  --color-white-600: #ffffff;  
-  --color-white-700: #ffffff;  
-  --color-white-800: #ffffff; 
-  --color-white-900: #ffffff;  
+  --ui-white: #ffffff;
+  --ui-color-white: #ffffff;
+  --color-white-100: #ffffff;
+  --color-white-200: #ffffff;
+  --color-white-300: #ffffff;
+  --color-white-400: #ffffff;
+  --color-white-500: #ffffff;
+  --color-white-600: #ffffff;
+  --color-white-700: #ffffff;
+  --color-white-800: #ffffff;
+  --color-white-900: #ffffff;
 
-  --ui-color-whit-100: #ffffff;  
-  --ui-color-whit-200: #ffffff;  
-  --ui-color-whit-300: #ffffff;  
-  --ui-color-whit-400: #ffffff;  
-  --ui-color-whit-500: #ffffff;  
-  --ui-color-whit-600: #ffffff;  
-  --ui-color-whit-700: #ffffff;  
-  --ui-color-whit-800: #ffffff; 
-  --ui-color-whit-900: #ffffff;  
+  --ui-color-whit-100: #ffffff;
+  --ui-color-whit-200: #ffffff;
+  --ui-color-whit-300: #ffffff;
+  --ui-color-whit-400: #ffffff;
+  --ui-color-whit-500: #ffffff;
+  --ui-color-whit-600: #ffffff;
+  --ui-color-whit-700: #ffffff;
+  --ui-color-whit-800: #ffffff;
+  --ui-color-whit-900: #ffffff;
 }
 
 @theme {
-  --font-sans: 'Encode Sans Expanded', system-ui, sans-serif;
+  --font-sans: "Encode Sans Expanded", system-ui, sans-serif;
   --color-purple-200: #a99fe1;
   --color-purple-300: #8678d6;
   --color-purple-400: #695ccd;
   --color-purple-500: #695ccd;
   --color-purple-600: #4a42c4;
-  --color-purple-900: #1F1283;  
+  --color-purple-900: #1f1283;
 
   --color-orange-200: #ffc267;
   --color-orange-300: #fda925;
   --color-orange-400: #fb9700;
   --color-orange-500: #f98600;
-  --color-orange-600: #f67900; 
+  --color-orange-600: #f67900;
 
+  --ui-white: #ffffff;
+  --ui-color-white: #ffffff;
+  --color-white-100: #ffffff;
+  --color-white-200: #ffffff;
+  --color-white-300: #ffffff;
+  --color-white-400: #ffffff;
+  --color-white-500: #ffffff;
+  --color-white-600: #ffffff;
+  --color-white-700: #ffffff;
+  --color-white-800: #ffffff;
+  --color-white-900: #ffffff;
 
-  --ui-white: #ffffff;  
-  --ui-color-white: #ffffff;  
-  --color-white-100: #ffffff;  
-  --color-white-200: #ffffff;  
-  --color-white-300: #ffffff;  
-  --color-white-400: #ffffff;  
-  --color-white-500: #ffffff;  
-  --color-white-600: #ffffff;  
-  --color-white-700: #ffffff;  
-  --color-white-800: #ffffff; 
-  --color-white-900: #ffffff;  
-
-  --ui-color-whit-100: #ffffff;  
-  --ui-color-whit-200: #ffffff;  
-  --ui-color-whit-300: #ffffff;  
-  --ui-color-whit-400: #ffffff;  
-  --ui-color-whit-500: #ffffff;  
-  --ui-color-whit-600: #ffffff;  
-  --ui-color-whit-700: #ffffff;  
-  --ui-color-whit-800: #ffffff; 
-  --ui-color-whit-900: #ffffff;   
+  --ui-color-whit-100: #ffffff;
+  --ui-color-whit-200: #ffffff;
+  --ui-color-whit-300: #ffffff;
+  --ui-color-whit-400: #ffffff;
+  --ui-color-whit-500: #ffffff;
+  --ui-color-whit-600: #ffffff;
+  --ui-color-whit-700: #ffffff;
+  --ui-color-whit-800: #ffffff;
+  --ui-color-whit-900: #ffffff;
 }
 
+body {
+  background: #f4f2ff;
+}
 
- .hightlight {
-    background: #FFB23D !important;
-    color: white
- }
+.main_container {
+  padding: 60px 42px;
+  position: relative;
+  min-height: calc(100dvh - (82px + 120px));
+  /* 80px header height + 2px border (top, bottom) + 60px padding top + 60 padding bottom */
+  display: flex;
+}
+
+::highlight(search-results),
+.highlight {
+  background: #ffb23d !important;
+  color: white;
+}

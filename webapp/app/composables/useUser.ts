@@ -1,5 +1,4 @@
 import { ref, watch, readonly, type Ref } from "vue";
-// QuackBoardUser
 const STORAGE_KEY = "session";
 // useCookie exige contexto de setup do Nuxt; é atribuído dentro de useUser()
 let quackBoardUserCookie: Ref<string | null> | null = null;

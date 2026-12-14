@@ -3,7 +3,8 @@
     <ProjectsEmptyState v-if="!query.onlyFav && !projects?.length" @click="createNewProjectClick" />
     <section v-else class="flex flex-col gap-6 projects-grid w-full">
       <div class="project-grid__title flex justify-between w-full">
-        <TextHeading class="project-card_title" level="2">Projects <span class="text-muted text-sm">({{ projects?.length }})</span></TextHeading>
+        <TextHeading class="project-card_title" level="2">Projects <span class="text-muted text-sm">({{ projects?.length
+            }})</span></TextHeading>
 
         <div class="flex gap-6 items-center">
           <USwitch v-model="query.onlyFav" label="Apenas Favoritos" color="warning" />
@@ -22,9 +23,32 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
+const router = useRouter()
 
 const store = useProjectStore();
-const { query, projects } = storeToRefs(store)
+const { query } = storeToRefs(store)
+
+
+const { data: projects } = await useFetch<Project[]>('/api/project', {
+   query: {
+    sortBy: computed(() => query.value.sortBy),
+    onlyFav: computed(() => query.value.onlyFav),
+  },
+});
+
+watch(query, async (newValue, oldValue) => {
+  console.log(newValue, oldValue)
+  const newQuery: Record<string, string> = {}
+  if (newValue.onlyFav) {
+    newQuery.onlyFav = 'true'
+  }
+  newQuery.sortBy = newValue.sortBy;
+  await router.replace({
+    query: newQuery
+  })
+}, {
+  deep: true
+})
 
 const sortOptions = ref([
   { name: 'Ordem Alfabetica', value: 'name:asc' },
@@ -32,14 +56,7 @@ const sortOptions = ref([
   { name: 'Prazo mais próximo', value: 'endDate:desc' },
 ])
 
-watch(query, () => {
-  store.fetchProjects()
-}, {
-  deep: true,
-  immediate: true
-})    
-
 async function createNewProjectClick() {
   await navigateTo('/project')
 }
-</script>
+</script> 

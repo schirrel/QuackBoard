@@ -1,28 +1,23 @@
 <template>
-    <section
-ref="searchbar" class="site-search z-10"
+    <section ref="searchbar" class="site-search z-10"
         :class="{ 'w-full shadow bg-white fixed! top-0 left-0 m-0 px-4 py-1 border border-purple-900 rounded-lg gap-4': searchboxOpen, 'w-auto': !searchboxOpen }">
         <form class="flex q-auto min-h-[70px]" @submit.prevent="onSubmit">
-            <UButton
-:color="searchboxOpen ? 'primary' : 'white'" icon="i-lucide-search" class="p-1" variant="link"
+            <UButton :color="searchboxOpen ? 'primary' : 'white'" icon="i-lucide-search" class="p-1" variant="link"
                 size="sm" @click="buttonClicked" />
-            <UInput
-v-if="searchboxOpen" ref="inputSearch" v-model="localSearch" size="lg" variant="none"
-                placeholder="Digite o nome do projeto..." class="w-full" />
+            <UInput @input="(evt) => handleInput(evt.target.value)" v-if="searchboxOpen" ref="inputSearch"
+                v-model="localSearch" size="lg" variant="none" placeholder="Digite o nome do projeto..."
+                class="w-full" />
         </form>
         <div v-if="searchboxOpen && historyResults.length" class="w-full text-purple-900">
             <ol>
-                <li
-v-for="search in historyResults" :key="(search._id as string)"
-                    class="search-result__item cursor-pointer text-muted h-10 items-center w-full align-center  content-center"
+                <li v-for="search in historyResults" :key="(search._id as string)"
+                    class="search-result__item cursor-pointer text-muted h-10 items-center w-full align-center  content-center hover:bg-neutral-100"
                     @click="redoSearch(search.query)">
-                    <UButton
-size="lg" variant="ghost" icon="i-material-symbols-light-history"
-                        class="cursor-pointer" @click="() => redoSearch(search.query)" />
+                    <UIcon class="size-6 cursor-pointer text-primary" variant="ghost" name="i-material-symbols-light-history" />
                     <span>{{ search.query }} </span>
-                    <UButton
-size="lg" variant="ghost" icon="i-material-symbols-light-close-rounded"
-                        class="px-1 cursor-pointer" @click.stop.prevent="() => deleteHistory((search._id as string))" />
+                    <UButton 
+                        size="lg" variant="ghost" icon="i-material-symbols-light-close-rounded"
+                        class="px-2 cursor-pointer hover:bg-primary-500 hover:text-white" @click.stop.prevent="() => deleteHistory((search._id as string))" />
                 </li>
             </ol>
         </div>
@@ -31,19 +26,20 @@ size="lg" variant="ghost" icon="i-material-symbols-light-close-rounded"
 
 <script setup lang="ts">
 
-import { onClickOutside } from '@vueuse/core';
+import { onClickOutside, useDebounceFn } from '@vueuse/core';
 import { useTemplateRef } from 'vue';
 
+
+const toast = useToast()
+const Hightlight = useHighlight();
 const route = useRoute()
 const store = useProjectStore();
 const { query } = storeToRefs(store)
 
-
-const toast = useToast()
 const target = useTemplateRef('searchbar');
 const inputSearch = useTemplateRef('inputSearch');
-const localSearch = ref((route.query.termo as string) ?? "")
 
+const localSearch = ref((route.query.termo as string) ?? "")
 const searchboxOpen = ref(route.path === '/busca' && !!route.query.termo);
 const historyResults = ref<SearchHistory[]>([]);
 
@@ -85,7 +81,6 @@ async function deleteHistory(id: string) {
     }
 }
 
-
 function closeSearchbar() {
     searchboxOpen.value = false;
     localSearch.value = "";
@@ -108,6 +103,16 @@ function redoSearch(query: string) {
     localSearch.value = query;
     onSubmit()
 }
+
+const handleInput = useDebounceFn(async (text: string) => {
+    if (!text.trim() || text.length < 3) {
+        return
+    }
+    Hightlight.clear()
+    saveHistory()
+    query.value.search = localSearch.value;
+}, 300, { maxWait: 1000 })
+
 
 watch(searchTerm, () => {
     if (searchTerm.value) {

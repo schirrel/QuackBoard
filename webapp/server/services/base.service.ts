@@ -11,21 +11,23 @@ export class BaseService<ID, T extends BaseModel> {
     async findById(id: ID) {
         return this.repository.findById(id);
     }
-    async update(userId: string, data: Partial<T>) {
-        const currentValue = await this.repository.findById(data._id! as ID);
-        const item = currentValue as (T & { userId: string }) | undefined;
-        if (!item || item.userId !== userId) {
+    async findByUserAndId(userId: string, id: ID) {
+        return this.repository.findByUserAndId(userId, id);
+    }
+    async checkPermission(userId: string, id: ID) {
+        const exists = await this.repository.findByUserAndId(userId, id);
+        if (!exists) {
             throw new AuthorizationError();
         }
+    }
+    async update(userId: string, data: Partial<T>) {
+        await this.checkPermission(userId, data._id! as ID)
 
         return this.repository.update(data._id! as ID, data);
     }
     async delete(userId: string, id: ID) {
-        const data = await this.repository.findById(id);
-        const item = data as (T & { userId: string }) | undefined;
-        if (!item || item.userId !== userId) {
-            throw new AuthorizationError();
-        }
+        await this.checkPermission(userId, id)
+
         return this.repository.delete(id);
     }
     async create(data: Partial<T>) {

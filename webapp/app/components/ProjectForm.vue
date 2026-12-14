@@ -37,7 +37,7 @@ import type * as z from 'zod'
 import { ProjectZodSchema } from '../schemas/new-project'
 import type { FormSubmitEvent } from '@nuxt/ui';
 
-const emit = defineEmits(['submit']);
+const emit = defineEmits(['submit', 'removeImage']);
 
 const props = defineProps({
     project: {
@@ -62,10 +62,12 @@ const state = reactive<Partial<Schema>>({
 const file = ref(null);
 
 
-function removeImage() {
-    console.log('removeImage', project.value);
+async function removeImage() {
     if (!project.value) {
         return;
+    }
+    if (project.value._id) {
+        emit('removeImage')
     }
     project.value.image = undefined;
 }

@@ -1,16 +1,16 @@
-import type { MultiPartData, Project, ProjectListParams } from '#shared/types';
+import type { ModelId, MultiPartData, Project, ProjectListParams } from '#shared/types';
 import { ProjectRepository } from '#server/repository/project.repository';
 import { removeFile, uploadFile } from "#server/services/storage.service";
 import { BaseService } from './base.service';
 
-class _ProjectService extends BaseService<string, Project> {
+class _ProjectService extends BaseService<ModelId, Project> {
     constructor() {
         super(ProjectRepository)
     }
     async list(params: ProjectListParams) {
         return ProjectRepository.list(params);
     }
-    async deleteOldImage(id: string) {
+    async deleteOldImage(id: ModelId) {
         const project = await this.findById(id);
         if(project?.image) {
             await removeFile(project.image as unknown as string)
@@ -18,15 +18,21 @@ class _ProjectService extends BaseService<string, Project> {
     }
     async update(userId: string, data: Partial<Project>) {
         if (!data.image) {
-            fireAndForget(this.deleteOldImage(data._id as string));
+            fireAndForget(this.removeImage(userId, data._id!));
         }
         return super.update(userId, data);
     }
-    async delete(id: string) {
+    async delete(userId: string, id: ModelId) {
+        const result = await super.delete(userId, id);
         fireAndForget(this.deleteOldImage(id));
-        return ProjectRepository.delete(id);
+        return result;
     }
-    async setImage(id: string, imagerUrl: string) { 
+    async removeImage(userId: string, id: ModelId) { 
+        await super.checkPermission(userId, id);
+        fireAndForget(this.deleteOldImage(id));
+        return ProjectRepository.removeImage(id);
+    }
+    async setImage(id: ModelId, imagerUrl?: string) { 
         return ProjectRepository.setImage(id, imagerUrl);
     }
     async uploadImage({ id, userId }: { id: string, userId: string}, formData:  MultiPartData[]) {
@@ -36,7 +42,7 @@ class _ProjectService extends BaseService<string, Project> {
             throw createError({ statusCode: 400, statusMessage: 'Nenhum arquivo de imagem enviado' })
         }
 
-        await this.deleteOldImage(id);
+         fireAndForget(this.deleteOldImage(id));
 
         const fileName = imagePart.filename ?? 'arquivo.png'
         const sourceName = fileName.split('.');

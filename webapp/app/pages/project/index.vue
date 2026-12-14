@@ -9,7 +9,7 @@
         </nav>
 
         <div class="new-project_form_wrapper border flex relative w-full rounded ">
-            <ProjectForm :project="project" @submit="onSubmit" />
+            <ProjectForm :project="project" @submit="onSubmit"/>
         </div>
     </section>
 </template>
@@ -39,7 +39,7 @@ async function uploadFiles(id: string, file?: File | Blob) {
         const fd = new FormData();
         fd.append('files', file);
         try {
-            await $fetch(`/api/project/${id}`, { method: 'POST', body: fd });
+            await $fetch(`/api/project/${id}/image`, { method: 'POST', body: fd });
         } catch (error) {
             console.warn('Error uploading files:', error);
             toast.add({

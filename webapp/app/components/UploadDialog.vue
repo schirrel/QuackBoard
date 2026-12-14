@@ -50,6 +50,7 @@ svg#uploader {
 #arrow {
   animation: arrow 5s infinite;
   fill: var(--color-orange-400);
+opacity: 0;
   transform: scale(0.5) translateX(47%) translateY(100px)
 }
 

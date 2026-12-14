@@ -96,7 +96,6 @@ const customClass = computed(() => {
     }
     if (props.color === 'white'){        
         if (props.variant === 'solid'){        
-            console.log("variant", props.variant)
             cssClass+=' bg-white text-primary hover:bg-white hover:text-primary active:bg-white active:text-primary ';
         } else  if (props.variant === 'ghost'){        
             cssClass+=' text-white font-bold';

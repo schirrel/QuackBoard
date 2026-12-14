@@ -8,7 +8,7 @@
 
 
         <div class="new-project_form_wrapper border flex relative w-full rounded ">
-            <ProjectForm :project="project" @submit="onSubmit" />
+            <ProjectForm :project="project" @submit="onSubmit" @remove-image="removeImage" />
 
         </div>
 
@@ -37,12 +37,28 @@ const toast = useToast()
 const uploadLoadingModal = useUploadLoading();
 const globalLoading = useGlobalLoading();
 
+async function removeImage() {
+    
+        globalLoading.open();
+        try {
+        await $fetch(`/api/project/${project.value!._id}/image`, { method: 'DELETE'});
+        } catch (error) {
+            console.warn('Error saving project:', error);
+            toast.add({
+                title: 'Oops',
+                description: `Não foi possivel remover a imagem do projeto.`,
+                duration: 0
+            })
+        } finally {
+            globalLoading.close();
+        }
+}
 async function uploadFiles(file: File) {
     uploadLoadingModal.open(project.value!.name);
     const fd = new FormData();
     fd.append('files', file);
     try {
-        await $fetch(`/api/project/${project.value!._id}`, { method: 'POST', body: fd });
+        await $fetch(`/api/project/${project.value!._id}/image`, { method: 'POST', body: fd });
     } catch (error) {
         console.warn('Error uploading files:', error);
         toast.add({
@@ -80,7 +96,7 @@ async function onSubmit(event: OnSubmitParams) {
             console.warn('Error saving project:', error);
             toast.add({
                 title: 'Oops',
-                description: `Não foi possivel seste projeto.`,
+                description: `Não foi possivel alterar este projeto.`,
                 duration: 0
             })
         } finally {

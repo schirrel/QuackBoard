@@ -1,4 +1,4 @@
-import type { ProjectListParams } from "~~/shared/types";
+import type { ModelId, ProjectListParams } from "~~/shared/types";
 import { ProjectSchema } from "../models/project.schema";
 import { COLLECTION_NAMES } from "../models/collections";
 import { SortUtils } from '../utils/SortUtils';
@@ -56,14 +56,24 @@ export class _ProjectRepository extends BaseRepository<string, Project> {
       },
     ]);
   }
-  async setImage(id: string, image: string) {
+  async setImage(id: ModelId, image?: string) {
     try {
       return await ProjectSchema.updateOne(
         { _id: id },
         { $set: { image } }
       )
     } catch (error) {
-      return error;
+      return error;   
+    }
+  }
+  async removeImage(id: ModelId) {
+    try {
+      return await ProjectSchema.updateOne(
+        { _id: id },
+        { $unset: { image: "" } }
+      )
+    } catch (error) {
+      return error;   
     }
   }
 }
