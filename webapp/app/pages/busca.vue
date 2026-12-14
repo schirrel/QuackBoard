@@ -1,5 +1,5 @@
 <template>
-  <section class="w-full h-full">
+  <section class="w-full">
     <nav class="flex flex-col relative w-full my-4 py-4">
         <ULink raw to="/" class="p-0 mb-2 text-purple-900 text-xs">
             <UIcon name="i-lucide-arrow-left" />
@@ -20,16 +20,26 @@
 
 <script setup lang="ts">
 const route = useRoute()
-// const busca = computed(() =>  `project-${route.query.termo}`)
 
 const store = useProjectStore();
-const { query, projects } = storeToRefs(store)
-
-onMounted(() => {
-  if (!route.query.termo) {
-    navigateTo('/');
-  }
-  query.value.search = route.query.termo as string;
-  store.fetchProjects();
+const { query } = storeToRefs(store)
+definePageMeta({
+  layout: 'search',
 })
+
+const termo = computed(() => (route.query.termo as string) ?? '')
+
+if (!termo.value) {
+  navigateTo('/');
+}
+
+watch(termo, (value) => {
+  query.value.search = value
+}, { immediate: true })
+
+const { data } = await useFetch<ProjectDTO[]>('/api/project', {
+  query: { search: termo },
+})
+
+const projects = computed(() => data.value ?? [])
 </script>

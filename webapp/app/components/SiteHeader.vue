@@ -1,5 +1,5 @@
 <template>
-    <header>
+    <header class="global-header">
         <div class="main-header">
             <DuckLogo />
             <h1 class="header_title">Gerenciador de Projetos</h1>
@@ -10,8 +10,8 @@
     </header>
 </template>
 
-<style>
-header {
+<style scoped>
+.global-header {
     height: 80px;
     background: #1C1930;
     color: #FFFFFF;
