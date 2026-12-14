@@ -11,5 +11,5 @@ Object.assign(globalThis, {
   getQuery,
   getRouterParam,
   AuthorizationError,
-  fireAndForget,
+  fireAndForget
 })

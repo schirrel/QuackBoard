@@ -5,7 +5,7 @@ import EmptyState from '~/components/EmptyState.vue'
 describe('EmptyState', () => {
   it('renderiza título e descrição', async () => {
     const wrapper = await mountSuspended(EmptyState, {
-      props: { title: 'Nenhum projeto', description: 'Crie o primeiro projeto.' },
+      props: { title: 'Nenhum projeto', description: 'Crie o primeiro projeto.' }
     })
 
     const titulo = wrapper.find('[data-testid="empty-state-title"]')
@@ -18,7 +18,7 @@ describe('EmptyState', () => {
 
   it('não renderiza botão quando não há action', async () => {
     const wrapper = await mountSuspended(EmptyState, {
-      props: { title: 'Título', description: 'Descrição' },
+      props: { title: 'Título', description: 'Descrição' }
     })
 
     expect(wrapper.find('[data-testid="empty-state-action"]').exists()).toBe(false)
@@ -26,7 +26,7 @@ describe('EmptyState', () => {
 
   it('renderiza a action e emite click ao clicar', async () => {
     const wrapper = await mountSuspended(EmptyState, {
-      props: { title: 'Título', description: 'Descrição', action: 'Novo projeto' },
+      props: { title: 'Título', description: 'Descrição', action: 'Novo projeto' }
     })
 
     const button = wrapper.find('[data-testid="empty-state-action"]')

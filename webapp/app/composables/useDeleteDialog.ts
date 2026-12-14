@@ -2,8 +2,8 @@ import { DeleteDialog } from '#components'
 
 export interface DeleteDialogOptions {
   title: string
-  description?: string,
-  callout?:string
+  description?: string
+  callout?: string
 }
 
 export const useDeleteDialog = () => {

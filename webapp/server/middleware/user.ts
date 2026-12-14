@@ -3,7 +3,7 @@ export default defineEventHandler((event) => {
 
   const token = getCookie(event, 'session')
   if (!token) {
-   throw createError({ statusCode: 401, statusMessage: 'Unauthorized' })
+    throw createError({ statusCode: 401, statusMessage: 'Unauthorized' })
   }
 
   event.context.user = token

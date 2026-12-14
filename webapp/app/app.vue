@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { pt_br } from '@nuxt/ui/locale'
 import { useUser } from '@/composables/useUser'
-const { initialize } = useUser();
-initialize();
+const { initialize } = useUser()
+initialize()
 </script>
 <template>
   <UApp :locale="pt_br">

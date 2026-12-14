@@ -1,11 +1,13 @@
 <template>
   <UApp>
-  <NuxtLayout>
-    <div class="w-full flex justify-center">
-          <UError :error="error" 
-          :clear="{ size: 'lg', color: 'primary', variant: 'solid', label: 'Voltar  ' }"/>
-    </div>
-  </NuxtLayout>
+    <NuxtLayout>
+      <div class="w-full flex justify-center">
+        <UError
+          :error="error"
+          :clear="{ size: 'lg', color: 'primary', variant: 'solid', label: 'Voltar  ' }"
+        />
+      </div>
+    </NuxtLayout>
   </UApp>
 </template>
 <script setup lang="ts">

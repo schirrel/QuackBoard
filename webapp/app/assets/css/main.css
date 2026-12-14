@@ -1,8 +1,8 @@
-@import "tailwindcss";
-@import "@nuxt/ui";
+@import 'tailwindcss';
+@import '@nuxt/ui';
 
 :root {
-  --font-sans: "Encode Sans Expanded", system-ui, sans-serif;
+  --font-sans: 'Encode Sans Expanded', system-ui, sans-serif;
   --color-purple-200: #a99fe1;
   --color-purple-300: #8678d6;
   --color-purple-400: #695ccd;
@@ -40,7 +40,7 @@
 }
 
 @theme {
-  --font-sans: "Encode Sans Expanded", system-ui, sans-serif;
+  --font-sans: 'Encode Sans Expanded', system-ui, sans-serif;
   --color-purple-200: #a99fe1;
   --color-purple-300: #8678d6;
   --color-purple-400: #695ccd;
@@ -87,6 +87,12 @@ body {
   min-height: calc(100dvh - (82px + 120px));
   /* 80px header height + 2px border (top, bottom) + 60px padding top + 60 padding bottom */
   display: flex;
+}
+
+@media (width <= 992px) {
+  .main_container {
+    padding: 20px;
+  }
 }
 
 ::highlight(search-results),
