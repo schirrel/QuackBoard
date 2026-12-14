@@ -26,8 +26,8 @@ export interface ProjectAggregation {
   userId: string;
   name: string;
   client: string;
-  createdAt: string;
-  updatedAt: string;
+  createdAt?: string;
+  updatedAt?: string;
   startDate: string;
   endDate: string;
   favoriteData?: Date;

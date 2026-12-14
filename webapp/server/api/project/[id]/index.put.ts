@@ -9,10 +9,10 @@ export default defineEventHandler(async (event) => {
 
   const body = await readBody(event) as Project;
   if (id !== body._id) {
-       throw createError({ statusCode: 422, statusMessage: "Parametros de requisiçâo invàlidos>" })
+       throw createError({ statusCode: 422, statusMessage: "Parametros de requisiçâo inválidos" })
   }
   try {
-   return ProjectService.update(event.context.user, body);
+   return await ProjectService.update(event.context.user, body);
   } catch (error) {
     if (error instanceof AuthorizationError) {
       return createError({ statusCode: 403, statusMessage: error.message });

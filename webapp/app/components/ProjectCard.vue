@@ -18,7 +18,7 @@ icon="i-lucide-ellipsis" variant="solid"
                         class="rounded-full cursor-pointer bg-white text-primary hover:bg-white hover:text-primary active:bg-white active:text-primary" />
                 </UDropdownMenu>
             </div>
-            <img :src="image" width="344" height="232" :alt="`Imagem do projeto ${project.name}`" aria-hidden class="project-image">
+            <NuxtImg   :preload="{ fetchPriority: 'high' }" :src="image" width="344" height="232" :alt="`Imagem do projeto ${project.name}`" aria-hidden class="project-image"/>
         </div>
 
         <div class="project-card__body p-6">
@@ -46,6 +46,8 @@ icon="i-lucide-ellipsis" variant="solid"
 import DateUtils from '../utils/DateUtils'
 import type { DropdownMenuItem } from '@nuxt/ui'
 import type { PropType } from 'vue'
+
+const emit = defineEmits(['refreshSearch'])
 
 const store = useProjectStore();
 const { query } = storeToRefs(store)
@@ -109,14 +111,16 @@ const items = ref<DropdownMenuItem[][]>([
     }]
 ])
 
-function favorite() {
+async function favorite() {
     try {
-        $fetch('/api/favorite/' + props.project._id, {
+        await $fetch('/api/favorite/' + props.project._id, {
             method: 'POST'
         })
         favorited.value = !favorited.value;
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    } catch (err) {
+        await refreshNuxtData()
+        emit("refreshSearch")
+
+    } catch {
         toast.add({
             title: 'Oops',
             description: `Não foi possivel mudar a situação de favorito este projeto.`,

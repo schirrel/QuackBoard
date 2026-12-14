@@ -6,7 +6,6 @@
             <TextHeading v-if="project" level="2">Projeto {{ project.name }}</TextHeading>
         </nav>
 
-
         <div class="new-project_form_wrapper border flex relative w-full rounded ">
             <ProjectForm :project="project" @submit="onSubmit" @remove-image="removeImage" />
 
@@ -23,11 +22,12 @@ type OnSubmitParams = { formEvent: FormSubmitEvent<ProjectFormSchema>, file?: Fi
 
 const route = useRoute()
 
-const { data: project, error } = await useFetch<Project>(`/api/project/${route.params.id}`)
+const { data: project } = await useFetch<Project>(`/api/project/${route.params.id}`)
 
 if (!project.value) {
     throw createError({
-        statusCode: error.value?.statusCode ?? 404,
+        statusCode: 404,
+        statusText: 'Projeto não encontrado',
         message: 'Não foi possível carregar o projeto',
         fatal: true,
     })
@@ -38,20 +38,20 @@ const uploadLoadingModal = useUploadLoading();
 const globalLoading = useGlobalLoading();
 
 async function removeImage() {
-    
-        globalLoading.open();
-        try {
-        await $fetch(`/api/project/${project.value!._id}/image`, { method: 'DELETE'});
-        } catch (error) {
-            console.warn('Error saving project:', error);
-            toast.add({
-                title: 'Oops',
-                description: `Não foi possivel remover a imagem do projeto.`,
-                duration: 0
-            })
-        } finally {
-            globalLoading.close();
-        }
+
+    globalLoading.open();
+    try {
+        await $fetch(`/api/project/${project.value!._id}/image`, { method: 'DELETE' });
+    } catch (error) {
+        console.warn('Error saving project:', error);
+        toast.add({
+            title: 'Oops',
+            description: `Não foi possivel remover a imagem do projeto.`,
+            duration: 0
+        })
+    } finally {
+        globalLoading.close();
+    }
 }
 async function uploadFiles(file: File) {
     uploadLoadingModal.open(project.value!.name);
@@ -85,7 +85,7 @@ async function onSubmit(event: OnSubmitParams) {
         image: event.project.image
     }
 
-    if (projectEquals(project.value!, projectToUpdate)) {
+    if (!projectEquals(project.value!, projectToUpdate)) {
         globalLoading.open();
         try {
             await $fetch('/api/project/' + project.value!._id, {
@@ -100,6 +100,7 @@ async function onSubmit(event: OnSubmitParams) {
                 duration: 0
             })
         } finally {
+            await refreshNuxtData()
             globalLoading.close();
         }
     }

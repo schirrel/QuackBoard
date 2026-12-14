@@ -6,13 +6,23 @@ export default defineEventHandler(async (event) => {
   if (!id) {
        throw createError({ statusCode: 404, statusMessage: 'Projeto não encontrado'  })
   }
+  let project ;
+try {
+ project =  await ProjectService.findById(event.context.user, id);
+} catch (error) {
+  if (error instanceof AuthorizationError) {
+    return createError({ statusCode: 403, statusMessage: error.message });
+  }
 
-  const project = await ProjectService.findById(id);
-  if (!project) {
+  return createError({  status: 404,
+      message: "Projeto não encontrado",});
+}
+
+if (!project) {
     throw createError({
       status: 404,
       message: "Projeto não encontrado",
     });
-  }
-  return project;
+}
+return project;
 });

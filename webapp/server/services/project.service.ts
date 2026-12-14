@@ -10,8 +10,8 @@ class _ProjectService extends BaseService<ModelId, Project> {
     async list(params: ProjectListParams) {
         return ProjectRepository.list(params);
     }
-    async deleteOldImage(id: ModelId) {
-        const project = await this.findById(id);
+    async deleteOldImage(userId:string, id: ModelId) {
+        const project = await this.findById(userId, id);
         if(project?.image) {
             await removeFile(project.image as unknown as string)
         }
@@ -23,13 +23,13 @@ class _ProjectService extends BaseService<ModelId, Project> {
         return super.update(userId, data);
     }
     async delete(userId: string, id: ModelId) {
+        fireAndForget(this.deleteOldImage(userId, id));
         const result = await super.delete(userId, id);
-        fireAndForget(this.deleteOldImage(id));
         return result;
     }
     async removeImage(userId: string, id: ModelId) { 
         await super.checkPermission(userId, id);
-        fireAndForget(this.deleteOldImage(id));
+        fireAndForget(this.deleteOldImage(userId, id));
         return ProjectRepository.removeImage(id);
     }
     async setImage(id: ModelId, imagerUrl?: string) { 
@@ -42,7 +42,7 @@ class _ProjectService extends BaseService<ModelId, Project> {
             throw createError({ statusCode: 400, statusMessage: 'Nenhum arquivo de imagem enviado' })
         }
 
-         fireAndForget(this.deleteOldImage(id));
+         fireAndForget(this.deleteOldImage(userId, id));
 
         const fileName = imagePart.filename ?? 'arquivo.png'
         const sourceName = fileName.split('.');

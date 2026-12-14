@@ -14,7 +14,7 @@
       </div>
       <div class="flex gap-6 w-full flex-wrap">
         <template v-for="project in projects" :key="(project._id as string)">
-          <ProjectCard :project="project" />
+          <ProjectCard :project="project" @refresh-search="refresh" />
         </template>
       </div>
     </section>
@@ -29,7 +29,7 @@ const store = useProjectStore();
 const { query } = storeToRefs(store)
 
 
-const { data: projects } = await useFetch<Project[]>('/api/project', {
+const { data: projects, refresh } = await useFetch<Project[]>('/api/project', {
    query: {
     sortBy: computed(() => query.value.sortBy),
     onlyFav: computed(() => query.value.onlyFav),
@@ -37,7 +37,6 @@ const { data: projects } = await useFetch<Project[]>('/api/project', {
 });
 
 watch(query, async (newValue, oldValue) => {
-  console.log(newValue, oldValue)
   const newQuery: Record<string, string> = {}
   if (newValue.onlyFav) {
     newQuery.onlyFav = 'true'
@@ -53,7 +52,7 @@ watch(query, async (newValue, oldValue) => {
 const sortOptions = ref([
   { name: 'Ordem Alfabetica', value: 'name:asc' },
   { name: 'Iniciados mais recentes', value: 'startDate:desc' },
-  { name: 'Prazo mais próximo', value: 'endDate:desc' },
+  { name: 'Prazo mais próximo', value: 'endDate:asc' },
 ])
 
 async function createNewProjectClick() {

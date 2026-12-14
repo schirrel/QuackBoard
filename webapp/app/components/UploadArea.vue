@@ -6,7 +6,7 @@
             <div class="rounded-lg overflow-hidden w-full h-[395px]">
                 <RoundedButton class="absolute right-6 top-6 shadow" variant="solid" color="white"
                     icon='i-ic-baseline-delete-outline' size="md" @click="removeImage" />
-                <img :src="preview" alt="Foto de capa do projeto">
+                <NuxtImg  :preload="{ fetchPriority: 'high' }" :src="preview" alt="Foto de capa do projeto" />
             </div>
         </template>
         <template #actions="{ open }">

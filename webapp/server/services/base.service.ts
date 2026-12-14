@@ -8,7 +8,8 @@ export class BaseService<ID, T extends BaseModel> {
     async findByUserId(userId: ID) {
         return this.repository.findByUserId(userId);
     }
-    async findById(id: ID) {
+    async findById(userId: string, id: ID) {
+        await this.checkPermission(userId, id)
         return this.repository.findById(id);
     }
     async findByUserAndId(userId: string, id: ID) {
@@ -23,6 +24,7 @@ export class BaseService<ID, T extends BaseModel> {
     async update(userId: string, data: Partial<T>) {
         await this.checkPermission(userId, data._id! as ID)
 
+        data.userId = userId; // avoid replacing
         return this.repository.update(data._id! as ID, data);
     }
     async delete(userId: string, id: ID) {

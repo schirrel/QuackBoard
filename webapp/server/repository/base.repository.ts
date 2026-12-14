@@ -31,6 +31,6 @@ export class BaseRepository<ID, T extends BaseModel> {
         return this.schema.deleteOne({ _id: id});
     }
     async findByUserAndId(userId: string, id: ModelId | ID) {
-        return this.schema.find({ userId, _id: id});
+        return this.schema.findOne({ userId, _id: id});
     }
 }

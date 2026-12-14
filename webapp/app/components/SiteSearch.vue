@@ -52,8 +52,7 @@ async function buttonClicked() {
         try {
             const recents = await $fetch<SearchHistory[]>('/api/search/history')
             historyResults.value = recents
-        } catch (err) {
-            console.log(err);
+        } catch {
             toast.add({
                 title: 'Oops',
                 description: `Ocorreu um erro ao carregar seu historico de pesquisa.`,
@@ -72,8 +71,7 @@ async function deleteHistory(id: string) {
         if (index > -1) {
             historyResults.value.splice(index, 1);
         }
-    } catch (err) {
-        console.log(err);
+    } catch  {
         toast.add({
             title: 'Oops',
             description: `Ocorreu um erro ao excluir este termo do seu historico de pesquisa.`,

@@ -3,11 +3,11 @@ export default defineNuxtConfig({
   // ssr: false, // for dev mode only
   css: ["~/assets/css/reset.css", "~/assets/css/main.css"],
   modules: [
-    // "@nuxt/a11y",
+    "@nuxt/a11y",
     "@nuxt/eslint",
-    // "@nuxt/hints",
+    "@nuxt/hints",
     "@nuxt/image",
-    // "@nuxt/test-utils/module",
+    "@nuxt/test-utils/module",
     "@nuxt/ui",
     "@pinia/nuxt",
     '@vueuse/nuxt',

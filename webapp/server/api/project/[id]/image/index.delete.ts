@@ -7,5 +7,5 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404, statusMessage: 'Projeto não encontrado'  });
   }
 
-  await ProjectService.removeImage(id);
+  await ProjectService.removeImage(event.context.user, id);
 });

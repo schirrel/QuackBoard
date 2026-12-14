@@ -20,10 +20,12 @@ export default defineEventHandler(async (event) => {
     });
     return result;
   } catch (error) {
-    if (error instanceof Error) {
-      return createError({ statusCode: 500, statusMessage: error.message });
-    }
+    if (error instanceof Error) {  if (error instanceof AuthorizationError) {
+    return createError({ statusCode: 403, statusMessage: error.message });
+  }
 
-    return createError({ statusCode: 500, statusMessage: String(error) });
+  return createError({  status: 404,
+      message: "Projeto não encontrado"});
+    }
   }
 });

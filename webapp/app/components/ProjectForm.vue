@@ -21,7 +21,7 @@
             <div v-if="project.image" class="rounded-lg overflow-hidden w-full h-[395px]">
                 <RoundedButton class="absolute right-6 top-6 shadow" variant="solid" color="white"
                     icon='i-ic-baseline-delete-outline' size="md" @click="removeImage" />
-                <img :src="project.image" :alt="`Foto de capa do projeto ${project.name}`">
+                <NuxtImg :preload="{ fetchPriority: 'high' }":src="project.image" :alt="`Foto de capa do projeto ${project.name}`"/>
             </div>
             <UploadArea v-else v-model="file" />
         </UFormField>

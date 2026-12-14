@@ -1,11 +1,10 @@
 <template>
   <UApp>
   <NuxtLayout>
-    <!-- <section>
-      <h1 class="font-bold text-purple-900 ">{{ error.status }}</h1>
-      <NuxtLink class="text-gray-900" to="/">Go back home</NuxtLink>
-    </section> -->
-    <!-- <UError :error="error" /> -->
+    <div class="w-full flex justify-center">
+          <UError :error="error" 
+          :clear="{ size: 'lg', color: 'primary', variant: 'solid', label: 'Voltar  ' }"/>
+    </div>
   </NuxtLayout>
   </UApp>
 </template>
