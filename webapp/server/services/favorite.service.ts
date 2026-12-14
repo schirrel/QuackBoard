@@ -1,6 +1,6 @@
-import type { Favorite } from '~~/shared/types';
-import { FavoriteRepository } from '../repository/favorite.repository'
-import { SortUtils } from '../utils/SortUtils';
+import type { Favorite } from '#shared/types';
+import { FavoriteRepository } from '#server/repository/favorite.repository'
+import { SortUtils } from '#server/utils/SortUtils';
 import { BaseService } from './base.service';
 class _FavoriteService extends BaseService<string, Favorite> {
     constructor() {

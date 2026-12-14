@@ -5,7 +5,6 @@ export interface BaseModel {
   userId: string;
 }
 export interface Project extends BaseModel {
-  _id: string
   name: string
   client: string
   startDate: string
@@ -51,9 +50,11 @@ export interface MultiPartData {
 }
 
 
-export type ProjectDTO = Partial<ProjectAggregation> & {
-  _id: string
+export interface CreateProjectDTO {
   name: string
+  client: string
+  startDate: string
+  endDate: string
 };
 
 

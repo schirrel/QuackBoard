@@ -1,6 +1,6 @@
-import type { MultiPartData, Project, ProjectListParams } from '~~/shared/types';
-import { ProjectRepository } from '../repository/project.repository';
-import { removeFile, uploadFile } from "~~/server/services/storage.service";
+import type { MultiPartData, Project, ProjectListParams } from '#shared/types';
+import { ProjectRepository } from '#server/repository/project.repository';
+import { removeFile, uploadFile } from "#server/services/storage.service";
 import { BaseService } from './base.service';
 
 class _ProjectService extends BaseService<string, Project> {
@@ -15,6 +15,12 @@ class _ProjectService extends BaseService<string, Project> {
         if(project?.image) {
             await removeFile(project.image as unknown as string)
         }
+    }
+    async update(userId: string, data: Partial<Project>) {
+        if (!data.image) {
+            fireAndForget(this.deleteOldImage(data._id as string));
+        }
+        return super.update(userId, data);
     }
     async delete(id: string) {
         fireAndForget(this.deleteOldImage(id));

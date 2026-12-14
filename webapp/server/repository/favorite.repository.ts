@@ -5,7 +5,6 @@ import { BaseRepository } from "./base.repository";
 
 export class _FavoriteRepository extends BaseRepository<string, Favorite> {
   async findByUserId(userId: string, sort: Record<string, 1 | -1>) {
-    console.log("_FavoriteRepository.findByUserId")
     return this.schema.aggregate([
       { $match: { userId } },
       {

@@ -4,7 +4,7 @@ export default defineEventHandler((event) => {
   const id = getRouterParam(event, 'id');
 
   if (!id) {
-    throw createError({ statusCode: 404 });
+    throw createError({ statusCode: 404, statusMessage: 'Projeto não encontrado'  });
   }
   try {
     return SearchHistoryService.delete(event.context.user, id);

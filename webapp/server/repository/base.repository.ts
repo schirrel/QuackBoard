@@ -8,8 +8,6 @@ export class BaseRepository<ID, T extends BaseModel> {
         this.schema = _mongooseModel;
     }
     async findByUserId(id: ID, _sort?: Record<string, 1 | -1>) {
-            console.log("BaseRepository.findByUserId")
-
         return this.schema.find({ userId: id}).sort(_sort);
     }
     async findById(id: ID) {

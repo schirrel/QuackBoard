@@ -6,8 +6,8 @@ import { COLLECTION_NAMES } from './collections'
     userId: { type: String, required: true },
     name: { type: String, required: true },
     client: { type: String, required: true },
-    startDate: { type: Date, required: true },
-    endDate: { type: Date, required: false },
+    startDate: { type: String, required: true },
+    endDate: { type: String, required: true }, // 
     image: { type: String, required: false },
   },
   options: {
